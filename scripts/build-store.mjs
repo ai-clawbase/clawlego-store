@@ -262,6 +262,7 @@ for (const kind of KINDS) {
     }
     if (m.app) entry.app = m.app
     if (m.partner) entry.partner = m.partner
+    if (m.lumi_module) entry.lumi_module = m.lumi_module
     entries.push(entry)
 
     if (!writeStore) continue
@@ -332,6 +333,7 @@ for (const kind of KINDS) {
       install: m.install || null,
       app: m.app || null,
       partner: m.partner || null,
+      ...(m.lumi_module ? { lumi_module: m.lumi_module } : {}),
     })
   }
 }
