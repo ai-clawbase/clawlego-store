@@ -1,0 +1,32 @@
+{
+  "id": "smartfolder-company-supply",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "供应链决策",
+  "tagline": "老板管理采购计划、跟踪供应商、监控库存预警、追踪到货进度",
+  "summary": "帮助老板管理采购计划、跟踪供应商、监控库存预警、追踪到货进度。",
+  "version": "1.0.0",
+  "category": "service",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:enterprise",
+  "accent": "#3558DA",
+  "tags": [
+    "智能文件夹",
+    "公司决策",
+    "供应链"
+  ],
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_company_supply",
+    "type": "clawmod"
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_company_supply/1.0.0/mod_company_supply-1.0.0.clawmod"
+  },
+  "updated": "2026-12-02"
+}

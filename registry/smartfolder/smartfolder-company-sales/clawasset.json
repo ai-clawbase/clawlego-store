@@ -1,0 +1,32 @@
+{
+  "id": "smartfolder-company-sales",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "销售决策",
+  "tagline": "老板管理客户关系、跟进商机、维护销售漏斗、催签合同",
+  "summary": "帮助老板管理客户关系、跟进商机、维护销售漏斗、催签合同。随时更新每个客户的进展，让每一个商机都不遗漏。",
+  "version": "1.0.0",
+  "category": "service",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:enterprise",
+  "accent": "#3558DA",
+  "tags": [
+    "智能文件夹",
+    "公司决策",
+    "销售"
+  ],
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_company_sales",
+    "type": "clawmod"
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_company_sales/1.0.0/mod_company_sales-1.0.0.clawmod"
+  },
+  "updated": "2026-12-02"
+}

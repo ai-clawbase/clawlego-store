@@ -1,0 +1,32 @@
+{
+  "id": "smartfolder-company-it",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "IT决策",
+  "tagline": "老板维护数字化系统、管理数据安全、选型数字化工具、管理API集成",
+  "summary": "帮助老板维护数字化系统、管理数据安全、选型数字化工具、管理API集成。",
+  "version": "1.0.0",
+  "category": "service",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:enterprise",
+  "accent": "#3558DA",
+  "tags": [
+    "智能文件夹",
+    "公司决策",
+    "IT"
+  ],
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_company_it",
+    "type": "clawmod"
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_company_it/1.0.0/mod_company_it-1.0.0.clawmod"
+  },
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "smartfolder-company-hr",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "人力决策",
+  "tagline": "老板管理员工档案、排班考勤、招聘进度和劳动合规事项",
+  "summary": "帮助老板管理员工档案、排班考勤、招聘进度和劳动合规事项。让人事管理不再靠表格，用对话就能完成。",
+  "version": "1.0.0",
+  "category": "service",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:enterprise",
+  "accent": "#3558DA",
+  "tags": [
+    "智能文件夹",
+    "公司决策",
+    "人力"
+  ],
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_company_hr",
+    "type": "clawmod"
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_company_hr/1.0.0/mod_company_hr-1.0.0.clawmod"
+  },
+  "updated": "2026-12-02"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "smartfolder-company-delivery",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "交付决策",
+  "tagline": "老板跟踪订单物流、安排上门安装、确认客户验收、处理在途异常件",
+  "summary": "帮助老板跟踪订单物流、安排上门安装、确认客户验收、处理在途异常件。",
+  "version": "1.0.0",
+  "category": "service",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:enterprise",
+  "accent": "#3558DA",
+  "tags": [
+    "智能文件夹",
+    "公司决策",
+    "交付"
+  ],
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_company_delivery",
+    "type": "clawmod"
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_company_delivery/1.0.0/mod_company_delivery-1.0.0.clawmod"
+  },
+  "updated": "2026-12-02"
+}
