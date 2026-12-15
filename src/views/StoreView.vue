@@ -7,7 +7,7 @@
       <section class="hero">
         <div class="wrap">
           <span class="kicker">CLAWLEGO STORE</span>
-          <h1 class="hero-title">把成熟做法，<br />装成可运行的智能组件。</h1>
+          <h1 class="hero-title">把成熟做法，<br />装成会思考的智能文件夹。</h1>
           <p class="hero-sub">
             智能文件夹让目录长出智能，把成熟做法装进文件夹，装上即用。
           </p>
