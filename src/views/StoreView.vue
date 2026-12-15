@@ -9,19 +9,12 @@
           <span class="kicker">CLAWLEGO STORE</span>
           <h1 class="hero-title">把成熟做法，<br />装成可运行的智能组件。</h1>
           <p class="hero-sub">
-            智能文件夹、项目模板和轻应用，都是 ClawLego 智能组件的不同交付形态。
-            它们分别让目录长出智能、把流程封装成模板、把业务能力交付成点开即用的程序。
+            智能文件夹让目录长出智能，把成熟做法装进文件夹，装上即用。
           </p>
           <div class="hero-stats">
             <div class="stat-group lead">
               <button class="stat stat-btn primary" @click="browseComponentClass('smartfolder')">
                 <strong>{{ counts.smartfolder }}</strong><span>智能文件夹</span>
-              </button>
-              <button class="stat stat-btn primary" @click="browseComponentClass('projtpl')">
-                <strong>{{ counts.projtpl }}</strong><span>项目模板</span>
-              </button>
-              <button class="stat stat-btn primary" @click="browseComponentClass('clawapp')">
-                <strong>{{ counts.clawapp }}</strong><span>轻应用</span>
               </button>
             </div>
             <div class="stat-group blocks">
@@ -30,9 +23,6 @@
               </button>
               <button class="stat stat-btn" @click="browse('tpl')">
                 <strong>{{ counts.tpl }}</strong><span>智能体模板</span>
-              </button>
-              <button class="stat stat-btn" @click="browseComponentClass('all')">
-                <strong>{{ counts.component }}</strong><span>智能组件</span>
               </button>
             </div>
           </div>
@@ -56,20 +46,8 @@
           </div>
           <div class="search">
             <Icon icon="material-symbols:search" width="18" />
-            <input v-model="query" type="search" placeholder="搜索智能组件、模板、轻应用…" />
+            <input v-model="query" type="search" placeholder="搜索智能文件夹、模板…" />
           </div>
-        </div>
-
-        <div v-if="activeKind === 'mod'" class="subtabs">
-          <button
-            v-for="s in componentClassTabs"
-            :key="s.key"
-            class="subtab"
-            :class="{ on: activeComponentClass === s.key }"
-            @click="activeComponentClass = s.key"
-          >
-            {{ s.label }}<i>{{ s.count }}</i>
-          </button>
         </div>
 
         <div v-if="categories.length > 1" class="cats">
@@ -191,7 +169,7 @@ const query = ref('')
 
 const catalogEl = ref<HTMLElement | null>(null)
 
-const COMPONENT_KINDS: ItemKind[] = ['mod', 'brick', 'smartfolder', 'projtpl', 'clawapp']
+const COMPONENT_KINDS: ItemKind[] = ['smartfolder']
 
 function isComponentKind(kind: ItemKind) {
   return COMPONENT_KINDS.includes(kind)
@@ -224,7 +202,7 @@ function browseComponentClass(kind: ComponentClass) {
 // Deep-link the tab from the URL. ClawShell links here as
 // `/store?kind=smartfolder` (and legacy `?kind=smartspace` / `?category=smartspace`
 // from earlier builds) when the user clicks "去商店查找更多智能文件夹模板".
-const KNOWN_KINDS: ItemKind[] = ['brick', 'mod', 'tpl', 'pkg', 'smartfolder', 'projtpl', 'clawapp']
+const KNOWN_KINDS: ItemKind[] = ['tpl', 'pkg', 'smartfolder']
 function syncFromRoute() {
   // Legacy alias: the store item kind was renamed smartspace → smartfolder.
   const rawKind = route.query.kind
@@ -243,10 +221,6 @@ function syncFromRoute() {
   if (route.query.category === 'smartspace') {
     activeKind.value = 'mod'
     activeComponentClass.value = 'smartfolder'
-    if (!route.hash) scrollToCatalog()
-  } else if (route.query.category === 'biz') {
-    activeKind.value = 'mod'
-    activeComponentClass.value = 'projtpl'
     if (!route.hash) scrollToCatalog()
   }
 
@@ -273,7 +247,13 @@ onMounted(async () => {
   }
 })
 
-const items = computed<StoreItem[]>(() => index.value?.items ?? [])
+// 组件类（ClawMod / ClawBit / 项目模板 / 轻应用）暂不在商店页显示，只留智能文件夹；
+// 目录数据与 /store/ 接口不动，仅在前端过滤。
+const HIDDEN_KINDS: ItemKind[] = ['mod', 'brick', 'projtpl', 'clawapp']
+
+const items = computed<StoreItem[]>(() =>
+  (index.value?.items ?? []).filter((i) => !HIDDEN_KINDS.includes(i.kind)),
+)
 
 const counts = computed(() => ({
   pkg: items.value.filter((i) => i.kind === 'pkg').length,
@@ -292,16 +272,7 @@ const kindTabs = computed(() => [
   { key: 'all' as const, label: '全部', count: items.value.length },
   { key: 'pkg' as const, label: 'ClawPkg 智能体包', count: counts.value.pkg },
   { key: 'tpl' as const, label: 'ClawTpl 模板', count: counts.value.tpl },
-  { key: 'mod' as const, label: '智能组件', count: counts.value.component },
-])
-
-const componentClassTabs = computed(() => [
-  { key: 'all' as const, label: '全部智能组件', count: counts.value.component },
-  { key: 'mod' as const, label: 'ClawMod 标准组件', count: counts.value.mod },
-  { key: 'brick' as const, label: 'ClawBit 单原子组件', count: counts.value.brick },
-  { key: 'smartfolder' as const, label: '智能文件夹', count: counts.value.smartfolder },
-  { key: 'projtpl' as const, label: '项目模板', count: counts.value.projtpl },
-  { key: 'clawapp' as const, label: '轻应用', count: counts.value.clawapp },
+  { key: 'mod' as const, label: '智能文件夹', count: counts.value.component },
 ])
 
 const categories = computed(() => {
