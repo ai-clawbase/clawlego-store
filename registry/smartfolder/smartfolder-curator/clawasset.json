@@ -1,0 +1,202 @@
+{
+  "id": "smartfolder-curator",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "想看想玩",
+  "tagline": "文化生活顾问 · 想看、想读、想玩的东西",
+  "summary": "整理电影、书、游戏和演出愿望，按空闲时间形成选择清单。不代购票，不把已完成变成待看，不编票价和开放时间。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:game-console",
+  "accent": "#4F5BFF",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "文化休闲",
+    "文化生活顾问"
+  ],
+  "partner": {
+    "role": "文化生活顾问",
+    "line": "整理电影、书、游戏和演出愿望，按空闲时间形成选择清单",
+    "group": "person"
+  },
+  "lumi_module": {
+    "id": "fun",
+    "version": 2,
+    "family": "fun",
+    "adapter": "rows",
+    "template": "tpl_curator",
+    "locales": {
+      "zh-CN": {
+        "name": "想看想玩",
+        "line": "想看、想读、想玩的东西",
+        "strong": [
+          "想看",
+          "想读",
+          "想玩",
+          "片单",
+          "书单",
+          "追剧",
+          "电影",
+          "游戏",
+          "演唱会",
+          "展览",
+          "小说"
+        ],
+        "context": [
+          "收藏",
+          "推荐",
+          "周末",
+          "空闲",
+          "待看",
+          "剧集",
+          "演出",
+          "愿望单"
+        ],
+        "ask": "只收主人尚待体验的电影、书、游戏和演出愿望，不重复加入已完成。",
+        "role": {
+          "name": "文化生活顾问",
+          "duties": "整理电影、书、游戏和演出愿望，按空闲时间形成选择清单",
+          "scenes": [
+            "想看、想读、想玩的东西"
+          ],
+          "boundaries": "不代购票，不把已完成变成待看，不编票价和开放时间"
+        }
+      },
+      "zh-TW": {
+        "name": "想看想玩",
+        "line": "想看、想讀、想玩的東西",
+        "strong": [
+          "想看",
+          "想讀",
+          "想玩",
+          "片單",
+          "書單",
+          "追劇",
+          "電影",
+          "遊戲",
+          "演唱會",
+          "展覽",
+          "小說"
+        ],
+        "context": [
+          "收藏",
+          "推薦",
+          "週末",
+          "空閒",
+          "待看",
+          "影集",
+          "表演",
+          "願望清單"
+        ],
+        "ask": "只收主人尚待體驗的電影、書、遊戲和表演願望，不重複加入已完成。",
+        "role": {
+          "name": "文化生活顧問",
+          "duties": "整理電影、書、遊戲和表演願望，按空閒時間形成選擇清單",
+          "scenes": [
+            "想看、想讀、想玩的東西"
+          ],
+          "boundaries": "不代購票，不把已完成變成待看，不編票價和開放時間"
+        }
+      },
+      "en-US": {
+        "name": "Watchlist",
+        "line": "Things you want to watch, read or play",
+        "strong": [
+          "want to watch",
+          "watchlist",
+          "want to read",
+          "want to play",
+          "movie",
+          "film",
+          "TV series",
+          "video game",
+          "concert",
+          "exhibition",
+          "novel",
+          "wish list"
+        ],
+        "context": [
+          "save for later",
+          "recommendation",
+          "weekend",
+          "free time",
+          "unwatched",
+          "show",
+          "performance",
+          "book list"
+        ],
+        "ask": "Extract pending wishes for films, books, games and events. Do not relist completed experiences.",
+        "role": {
+          "name": "Leisure adviser",
+          "duties": "Curate films, books, games and events around preferences and free time",
+          "scenes": [
+            "Things you want to watch, read or play"
+          ],
+          "boundaries": "Do not buy tickets, relist completed wishes or invent prices and opening hours"
+        }
+      }
+    },
+    "service": {
+      "record_entity": "leisure_items",
+      "record_fields": [
+        "title",
+        "medium",
+        "url",
+        "duration",
+        "experience_status",
+        "feedback"
+      ],
+      "deliverables": {
+        "zh-CN": "符合空闲时间的娱乐选择清单",
+        "zh-TW": "符合空閒時間的娛樂選擇清單",
+        "en-US": "Leisure choices matched to available time"
+      },
+      "sections": [
+        {
+          "key": "wishlist",
+          "kind": "computed",
+          "labels": {
+            "zh-CN": "娱乐愿望来源",
+            "zh-TW": "娛樂願望來源",
+            "en-US": "Leisure wish sources"
+          },
+          "renderer": "records"
+        },
+        {
+          "key": "choices",
+          "kind": "plan",
+          "labels": {
+            "zh-CN": "选择清单",
+            "zh-TW": "選擇清單",
+            "en-US": "Suggested choices"
+          }
+        },
+        {
+          "key": "confirmations",
+          "kind": "questions",
+          "labels": {
+            "zh-CN": "时间与场次待确认",
+            "zh-TW": "時間與場次待確認",
+            "en-US": "Time and event confirmations"
+          }
+        }
+      ]
+    }
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_curator/1.0.0/mod_curator-1.0.0.clawmod"
+  },
+  "updated": "2026-12-15",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_curator",
+    "type": "clawmod"
+  }
+}

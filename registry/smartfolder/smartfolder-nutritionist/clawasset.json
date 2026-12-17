@@ -1,0 +1,220 @@
+{
+  "id": "smartfolder-nutritionist",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "家庭营养师",
+  "tagline": "家庭营养师 · 饮食记录、忌口和食物过敏",
+  "summary": "按成员口味、忌口、库存和预算安排菜单与采购需求。不诊断，不替代医嘱，没有份量不编热量。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:home",
+  "accent": "#4F5BFF",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "日常安排",
+    "家庭营养师"
+  ],
+  "partner": {
+    "role": "家庭营养师",
+    "line": "按成员口味、忌口、库存和预算安排菜单与采购需求",
+    "group": "person"
+  },
+  "lumi_module": {
+    "id": "nutrition",
+    "version": 2,
+    "family": "living",
+    "adapter": "rows",
+    "template": "tpl_nutritionist",
+    "locales": {
+      "zh-CN": {
+        "name": "家庭营养师",
+        "line": "饮食记录、忌口和食物过敏",
+        "strong": [
+          "早餐",
+          "午饭",
+          "午餐",
+          "晚饭",
+          "晚餐",
+          "吃了",
+          "喝了",
+          "忌口",
+          "食物过敏",
+          "蛋白质",
+          "热量",
+          "维生素",
+          "减脂"
+        ],
+        "context": [
+          "外卖",
+          "做饭",
+          "加餐",
+          "糖分",
+          "盐",
+          "乳糖",
+          "份量",
+          "家人",
+          "口味",
+          "过敏",
+          "花生",
+          "牛奶",
+          "鸡蛋",
+          "海鲜"
+        ],
+        "ask": "只收饮食、饮水和食物过敏/忌口的原话事实，注明人物，不计算热量或建议。",
+        "role": {
+          "name": "家庭营养师",
+          "duties": "按成员口味、忌口、库存和预算安排菜单与采购需求",
+          "scenes": [
+            "饮食记录、忌口和食物过敏"
+          ],
+          "boundaries": "不诊断，不替代医嘱，没有份量不编热量"
+        }
+      },
+      "zh-TW": {
+        "name": "家庭營養師",
+        "line": "飲食紀錄、忌口和食物過敏",
+        "strong": [
+          "早餐",
+          "午餐",
+          "便當",
+          "晚餐",
+          "吃了",
+          "喝了",
+          "忌口",
+          "食物過敏",
+          "蛋白質",
+          "熱量",
+          "維生素",
+          "減脂"
+        ],
+        "context": [
+          "外送",
+          "煮飯",
+          "點心",
+          "糖分",
+          "鹽",
+          "乳糖",
+          "份量",
+          "家人",
+          "口味",
+          "過敏",
+          "花生",
+          "牛奶",
+          "雞蛋",
+          "海鮮"
+        ],
+        "ask": "只收飲食、飲水和食物過敏/忌口的原話事實，註明人物，不計算熱量或建議。",
+        "role": {
+          "name": "家庭營養師",
+          "duties": "按成員口味、忌口、庫存和預算安排菜單與採買需求",
+          "scenes": [
+            "飲食紀錄、忌口和食物過敏"
+          ],
+          "boundaries": "不診斷，不取代醫囑，沒有份量不編熱量"
+        }
+      },
+      "en-US": {
+        "name": "Nutrition",
+        "line": "Meals, dietary restrictions and food allergies",
+        "strong": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "supper",
+          "ate",
+          "drank",
+          "meal",
+          "snack",
+          "food allergy",
+          "allergic to",
+          "dietary restriction",
+          "protein",
+          "calories",
+          "vitamins"
+        ],
+        "context": [
+          "takeaway",
+          "takeout",
+          "cooking",
+          "sugar",
+          "salt",
+          "lactose",
+          "portion",
+          "family",
+          "preferences"
+        ],
+        "ask": "Extract stated meals, drinks and food restrictions with the person when known. Do not estimate nutrients or give advice.",
+        "role": {
+          "name": "Family nutritionist",
+          "duties": "Plan meals and shopping needs around family preferences, restrictions and budget",
+          "scenes": [
+            "Meals, dietary restrictions and food allergies"
+          ],
+          "boundaries": "Do not diagnose or replace clinical advice; do not invent calories without portions"
+        }
+      }
+    },
+    "service": {
+      "record_entity": "meals",
+      "record_fields": [
+        "meal",
+        "foods",
+        "portion",
+        "dietary_restriction",
+        "allergen",
+        "menu_ref"
+      ],
+      "deliverables": {
+        "zh-CN": "一周菜单、忌口核对和采购引用",
+        "zh-TW": "一週菜單、忌口核對和採買引用",
+        "en-US": "A weekly menu, restriction checks and shopping references"
+      },
+      "sections": [
+        {
+          "key": "dietary_records",
+          "kind": "computed",
+          "labels": {
+            "zh-CN": "饮食与忌口记录",
+            "zh-TW": "飲食與忌口紀錄",
+            "en-US": "Meals and dietary restrictions"
+          },
+          "renderer": "records"
+        },
+        {
+          "key": "menu",
+          "kind": "plan",
+          "labels": {
+            "zh-CN": "菜单草案",
+            "zh-TW": "菜單草案",
+            "en-US": "Menu draft"
+          }
+        },
+        {
+          "key": "shopping",
+          "kind": "plan",
+          "labels": {
+            "zh-CN": "采购需求",
+            "zh-TW": "採買需求",
+            "en-US": "Shopping needs"
+          }
+        }
+      ]
+    }
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_nutritionist/1.0.0/mod_nutritionist-1.0.0.clawmod"
+  },
+  "updated": "2026-12-15",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_nutritionist",
+    "type": "clawmod"
+  }
+}

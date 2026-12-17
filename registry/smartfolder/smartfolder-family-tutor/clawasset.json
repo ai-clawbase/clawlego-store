@@ -1,0 +1,209 @@
+{
+  "id": "smartfolder-family-tutor",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "在学什么",
+  "tagline": "家庭教师 · 在学的内容、进度和学到的东西",
+  "summary": "按学习目标和进度讲解难点、安排练习与复习，检查掌握情况。不代考，不把代写或读过当作掌握，不编学习成绩。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:education",
+  "accent": "#4F5BFF",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "学习成长",
+    "家庭教师"
+  ],
+  "partner": {
+    "role": "家庭教师",
+    "line": "按学习目标和进度讲解难点、安排练习与复习，检查掌握情况",
+    "group": "person"
+  },
+  "lumi_module": {
+    "id": "study",
+    "version": 2,
+    "family": "study",
+    "adapter": "rows",
+    "template": "tpl_family_tutor",
+    "locales": {
+      "zh-CN": {
+        "name": "在学什么",
+        "line": "在学的内容、进度和学到的东西",
+        "strong": [
+          "在学",
+          "学了",
+          "课程",
+          "教程",
+          "复习",
+          "刷题",
+          "考试",
+          "读完",
+          "学到",
+          "学习笔记",
+          "论文",
+          "章节",
+          "练习题"
+        ],
+        "context": [
+          "进度",
+          "第几章",
+          "掌握",
+          "背诵",
+          "教材",
+          "难点",
+          "阅读",
+          "计划"
+        ],
+        "ask": "只收正在学的主题、明确进度与学到的内容，不把想读当作读完。",
+        "role": {
+          "name": "家庭教师",
+          "duties": "按学习目标和进度讲解难点、安排练习与复习，检查掌握情况",
+          "scenes": [
+            "在学的内容、进度和学到的东西"
+          ],
+          "boundaries": "不代考，不把代写或读过当作掌握，不编学习成绩"
+        }
+      },
+      "zh-TW": {
+        "name": "在學什麼",
+        "line": "在學的內容、進度和學到的東西",
+        "strong": [
+          "在學",
+          "學了",
+          "課程",
+          "教學",
+          "複習",
+          "刷題",
+          "考試",
+          "讀完",
+          "學到",
+          "學習筆記",
+          "論文",
+          "章節",
+          "練習題"
+        ],
+        "context": [
+          "進度",
+          "第幾章",
+          "掌握",
+          "背誦",
+          "教材",
+          "難點",
+          "閱讀",
+          "計畫"
+        ],
+        "ask": "只收正在學的主題、明確進度與學到的內容，不把想讀當作讀完。",
+        "role": {
+          "name": "家庭教師",
+          "duties": "按學習目標和進度講解難點、安排練習與複習，檢查掌握情況",
+          "scenes": [
+            "在學的內容、進度和學到的東西"
+          ],
+          "boundaries": "不代考，不把代寫或讀過當作掌握，不編學習成績"
+        }
+      },
+      "en-US": {
+        "name": "Learning",
+        "line": "Learning topics, progress and what was learned",
+        "strong": [
+          "learning",
+          "studying",
+          "studied",
+          "learned",
+          "learnt",
+          "course",
+          "lesson",
+          "revision",
+          "revise",
+          "practice questions",
+          "exam",
+          "finished reading",
+          "chapter",
+          "research paper",
+          "study notes"
+        ],
+        "context": [
+          "progress",
+          "understand",
+          "memorize",
+          "memorise",
+          "textbook",
+          "review",
+          "reading",
+          "plan"
+        ],
+        "ask": "Extract learning topics, actual progress and lessons learned. A wish to read is not completed study.",
+        "role": {
+          "name": "Private tutor",
+          "duties": "Explain difficult topics, plan practice and revision, and check understanding",
+          "scenes": [
+            "Learning topics, progress and what was learned"
+          ],
+          "boundaries": "Do not take exams or fabricate results; reading alone is not mastery"
+        }
+      }
+    },
+    "service": {
+      "record_entity": "lessons",
+      "record_fields": [
+        "subject",
+        "material",
+        "progress",
+        "question",
+        "answer",
+        "mastery_evidence"
+      ],
+      "deliverables": {
+        "zh-CN": "讲解、复习计划、练习和掌握证据",
+        "zh-TW": "講解、複習計畫、練習和掌握證據",
+        "en-US": "Explanations, revision, practice and evidence of understanding"
+      },
+      "sections": [
+        {
+          "key": "learning_progress",
+          "kind": "computed",
+          "labels": {
+            "zh-CN": "学习进度来源",
+            "zh-TW": "學習進度來源",
+            "en-US": "Learning progress sources"
+          },
+          "renderer": "records"
+        },
+        {
+          "key": "explanation",
+          "kind": "plan",
+          "labels": {
+            "zh-CN": "难点讲解",
+            "zh-TW": "難點講解",
+            "en-US": "Topic explanation"
+          }
+        },
+        {
+          "key": "practice",
+          "kind": "plan",
+          "labels": {
+            "zh-CN": "练习与复习",
+            "zh-TW": "練習與複習",
+            "en-US": "Practice and revision"
+          }
+        }
+      ]
+    }
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_family_tutor/1.0.0/mod_family_tutor-1.0.0.clawmod"
+  },
+  "updated": "2026-12-15",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_family_tutor",
+    "type": "clawmod"
+  }
+}

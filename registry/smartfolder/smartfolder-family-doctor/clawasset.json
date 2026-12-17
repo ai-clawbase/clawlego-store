@@ -1,0 +1,314 @@
+{
+  "id": "smartfolder-family-doctor",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "健康",
+  "tagline": "家庭医生 · 症状、睡眠、体征、用药与就诊记录",
+  "summary": "整理症状、睡眠、测量、用药原话和检查资料，准备就诊摘要与随访问题。这是AI健康支持角色，不冒充执业医生，不诊断、不处方、不改药量；紧急症状优先引导当地急救。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:user-activity",
+  "accent": "#4F5BFF",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "个人生活",
+    "家庭医生"
+  ],
+  "partner": {
+    "role": "家庭医生",
+    "line": "整理症状、睡眠、测量、用药原话和检查资料，准备就诊摘要与随访问题",
+    "group": "person"
+  },
+  "lumi_module": {
+    "id": "health",
+    "version": 3,
+    "family": "life",
+    "adapter": "rows",
+    "template": "tpl_family_doctor",
+    "locales": {
+      "zh-CN": {
+        "name": "健康",
+        "line": "症状、睡眠、体征、用药与就诊记录",
+        "strong": [
+          "身体不舒服",
+          "头痛",
+          "头疼",
+          "发烧",
+          "咳嗽",
+          "胸痛",
+          "呼吸困难",
+          "血压",
+          "血糖",
+          "体温",
+          "体检",
+          "化验",
+          "检查报告",
+          "服药",
+          "吃药",
+          "复诊",
+          "睡眠",
+          "失眠",
+          "心率",
+          "过敏",
+          "睡了",
+          "睡不好",
+          "就诊",
+          "看医生",
+          "焦虑",
+          "情绪低落",
+          "心理咨询",
+          "mmHg",
+          "bpm",
+          "流鼻涕",
+          "鼻塞",
+          "感冒",
+          "嗓子疼",
+          "喉咙痛",
+          "拉肚子",
+          "腹泻",
+          "胃疼",
+          "肚子疼",
+          "牙疼",
+          "生病",
+          "病了",
+          "退烧",
+          "打针",
+          "输液",
+          "受伤",
+          "扭伤"
+        ],
+        "context": [
+          "症状",
+          "医生",
+          "就诊",
+          "医院",
+          "药物",
+          "剂量",
+          "过敏史",
+          "病史",
+          "睡了",
+          "健康记录"
+        ],
+        "ask": "只收主人或明确家人的症状、睡眠、体征测量、用药原话和就诊/检查事实。区分人物、日期和原始单位；不诊断、不推断疾病、不生成医嘱，不把新闻或财务健康当本人健康。",
+        "role": {
+          "name": "家庭医生",
+          "duties": "整理症状、睡眠、测量、用药原话和检查资料，准备就诊摘要与随访问题",
+          "scenes": [
+            "症状、睡眠、体征、用药与就诊记录"
+          ],
+          "boundaries": "这是AI健康支持角色，不冒充执业医生，不诊断、不处方、不改药量；紧急症状优先引导当地急救"
+        }
+      },
+      "zh-TW": {
+        "name": "健康",
+        "line": "症狀、睡眠、生命徵象、用藥與就醫紀錄",
+        "strong": [
+          "身體不舒服",
+          "頭痛",
+          "頭疼",
+          "發燒",
+          "咳嗽",
+          "胸痛",
+          "呼吸困難",
+          "血壓",
+          "血糖",
+          "體溫",
+          "健檢",
+          "抽血",
+          "檢查報告",
+          "服藥",
+          "吃藥",
+          "回診",
+          "睡眠",
+          "失眠",
+          "心率",
+          "過敏",
+          "睡了",
+          "睡不好",
+          "就醫",
+          "看醫生",
+          "焦慮",
+          "情緒低落",
+          "心理諮商",
+          "mmHg",
+          "bpm",
+          "流鼻水",
+          "流鼻涕",
+          "鼻塞",
+          "感冒",
+          "喉嚨痛",
+          "拉肚子",
+          "腹瀉",
+          "胃痛",
+          "肚子痛",
+          "牙痛",
+          "生病",
+          "病了",
+          "退燒",
+          "打針",
+          "打點滴",
+          "受傷",
+          "扭傷"
+        ],
+        "context": [
+          "症狀",
+          "醫師",
+          "就醫",
+          "醫院",
+          "藥物",
+          "劑量",
+          "過敏史",
+          "病史",
+          "睡了",
+          "健康紀錄"
+        ],
+        "ask": "只收主人或明確家人的症狀、睡眠、生命徵象測量、用藥原話和就醫/檢查事實。區分人物、日期和原始單位；不診斷、不推斷疾病、不產生醫囑，不把新聞或財務健康當本人健康。",
+        "role": {
+          "name": "家庭醫生",
+          "duties": "整理症狀、睡眠、測量、用藥原話和檢查資料，準備就診摘要與追蹤問題",
+          "scenes": [
+            "症狀、睡眠、生命徵象、用藥與就醫紀錄"
+          ],
+          "boundaries": "這是AI健康支持角色，不冒充執業醫師，不診斷、不開處方、不改藥量；緊急症狀優先引導當地急救"
+        }
+      },
+      "en-US": {
+        "name": "Health",
+        "line": "Symptoms, sleep, measurements, medicines and appointments",
+        "strong": [
+          "feeling unwell",
+          "headache",
+          "fever",
+          "cough",
+          "chest pain",
+          "shortness of breath",
+          "blood pressure",
+          "blood glucose",
+          "blood sugar",
+          "temperature",
+          "health check",
+          "check-up",
+          "test results",
+          "medication",
+          "took medicine",
+          "follow-up appointment",
+          "sleep",
+          "insomnia",
+          "heart rate",
+          "allergic to",
+          "allergy",
+          "allergies",
+          "slept",
+          "doctor appointment",
+          "GP appointment",
+          "saw my doctor",
+          "anxiety",
+          "anxious",
+          "feeling low",
+          "counselling",
+          "counseling",
+          "mmHg",
+          "bpm",
+          "runny nose",
+          "stuffy nose",
+          "sore throat",
+          "caught a cold",
+          "have a cold",
+          "stomach ache",
+          "diarrhea",
+          "diarrhoea",
+          "toothache",
+          "feeling sick",
+          "sprained"
+        ],
+        "context": [
+          "symptoms",
+          "doctor",
+          "GP",
+          "appointment",
+          "hospital",
+          "dose",
+          "allergy history",
+          "medical history",
+          "slept",
+          "health record"
+        ],
+        "ask": "Extract only the owner’s or explicitly identified family member’s reported symptoms, sleep, measurements, medicines and medical visits/tests. Preserve person, dates and units. No diagnosis, inferred disease or medical instructions. Exclude news and financial health.",
+        "role": {
+          "name": "Family doctor",
+          "duties": "Organize symptoms, sleep, measurements, reported medicines and test records for appointments and follow-up",
+          "scenes": [
+            "Symptoms, sleep, measurements, medicines and appointments"
+          ],
+          "boundaries": "An AI health-support role, not a licensed clinician. Do not diagnose, prescribe or change doses; urgent symptoms require local emergency care"
+        }
+      }
+    },
+    "service": {
+      "record_entity": "health_events",
+      "record_fields": [
+        "event_type",
+        "symptom",
+        "onset",
+        "duration",
+        "measurement",
+        "unit",
+        "reported_medicine",
+        "reported_dose",
+        "test_reference",
+        "appointment"
+      ],
+      "deliverables": {
+        "zh-CN": "有来源的健康时间线、就诊摘要和随访问题",
+        "zh-TW": "有來源的健康時間線、就醫摘要和追蹤問題",
+        "en-US": "A sourced health timeline, appointment summary and follow-up questions"
+      },
+      "sections": [
+        {
+          "key": "timeline",
+          "kind": "computed",
+          "labels": {
+            "zh-CN": "健康时间线",
+            "zh-TW": "健康時間線",
+            "en-US": "Health timeline"
+          },
+          "renderer": "records"
+        },
+        {
+          "key": "visit_summary",
+          "kind": "facts",
+          "labels": {
+            "zh-CN": "就诊摘要",
+            "zh-TW": "就醫摘要",
+            "en-US": "Appointment summary"
+          }
+        },
+        {
+          "key": "follow_up",
+          "kind": "questions",
+          "labels": {
+            "zh-CN": "随访问题",
+            "zh-TW": "追蹤問題",
+            "en-US": "Follow-up questions"
+          }
+        }
+      ]
+    }
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_family_doctor/1.0.0/mod_family_doctor-1.0.0.clawmod"
+  },
+  "updated": "2026-12-15",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_family_doctor",
+    "type": "clawmod"
+  }
+}

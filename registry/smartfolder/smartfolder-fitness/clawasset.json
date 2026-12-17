@@ -1,0 +1,214 @@
+{
+  "id": "smartfolder-fitness",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "健身私教",
+  "tagline": "私人教练 · 练了什么、练了多少、身体感受",
+  "summary": "根据目标、训练与反馈安排计划，复盘强度和恢复。不做医疗诊断，不自行安排伤后恢复，不编运动数据。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:user-activity",
+  "accent": "#4F5BFF",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "个人生活",
+    "私人教练"
+  ],
+  "partner": {
+    "role": "私人教练",
+    "line": "根据目标、训练与反馈安排计划，复盘强度和恢复",
+    "group": "person"
+  },
+  "lumi_module": {
+    "id": "fitness",
+    "version": 2,
+    "family": "life",
+    "adapter": "rows",
+    "template": "tpl_fitness",
+    "locales": {
+      "zh-CN": {
+        "name": "健身私教",
+        "line": "练了什么、练了多少、身体感受",
+        "strong": [
+          "跑步",
+          "跑了",
+          "健身",
+          "举铁",
+          "力量训练",
+          "深蹲",
+          "卧推",
+          "游泳",
+          "骑行",
+          "瑜伽",
+          "体重",
+          "体脂",
+          "配速",
+          "训练后酸痛"
+        ],
+        "context": [
+          "训练",
+          "公里",
+          "组",
+          "次数",
+          "恢复",
+          "心率",
+          "有氧",
+          "拉伸"
+        ],
+        "ask": "只收本人运动、组次距离及训练感受，不收交通或AI模型训练。",
+        "role": {
+          "name": "私人教练",
+          "duties": "根据目标、训练与反馈安排计划，复盘强度和恢复",
+          "scenes": [
+            "练了什么、练了多少、身体感受"
+          ],
+          "boundaries": "不做医疗诊断，不自行安排伤后恢复，不编运动数据"
+        }
+      },
+      "zh-TW": {
+        "name": "健身私教",
+        "line": "練了什麼、練了多少、身體感受",
+        "strong": [
+          "跑步",
+          "跑了",
+          "健身",
+          "重訓",
+          "肌力訓練",
+          "深蹲",
+          "臥推",
+          "游泳",
+          "騎車運動",
+          "瑜伽",
+          "體重",
+          "體脂",
+          "配速",
+          "訓練後痠痛"
+        ],
+        "context": [
+          "訓練",
+          "公里",
+          "組",
+          "次數",
+          "恢復",
+          "心率",
+          "有氧",
+          "伸展"
+        ],
+        "ask": "只收本人運動、組次距離及訓練感受，不收交通或AI模型訓練。",
+        "role": {
+          "name": "私人教練",
+          "duties": "根據目標、訓練與回饋安排計畫，回顧強度和恢復",
+          "scenes": [
+            "練了什麼、練了多少、身體感受"
+          ],
+          "boundaries": "不做醫療診斷，不自行安排傷後恢復，不編運動數據"
+        }
+      },
+      "en-US": {
+        "name": "Training",
+        "line": "Exercise, measurements and how training felt",
+        "strong": [
+          "workout",
+          "work out",
+          "worked out",
+          "ran",
+          "running",
+          "jogging",
+          "strength training",
+          "squat",
+          "squats",
+          "bench press",
+          "swimming",
+          "cycling",
+          "yoga",
+          "body weight",
+          "body fat",
+          "pace"
+        ],
+        "context": [
+          "training",
+          "km",
+          "miles",
+          "sets",
+          "reps",
+          "recovery",
+          "heart rate",
+          "cardio",
+          "sore",
+          "stretching"
+        ],
+        "ask": "Extract personal exercise, stated sets, distance and training feedback. Exclude transport and AI model training.",
+        "role": {
+          "name": "Personal trainer",
+          "duties": "Plan training from goals and logs; review effort and recovery",
+          "scenes": [
+            "Exercise, measurements and how training felt"
+          ],
+          "boundaries": "Do not diagnose, prescribe injury rehabilitation or invent exercise data"
+        }
+      }
+    },
+    "service": {
+      "record_entity": "workouts",
+      "record_fields": [
+        "exercise",
+        "sets",
+        "reps",
+        "measurement",
+        "unit",
+        "feedback"
+      ],
+      "deliverables": {
+        "zh-CN": "一周训练计划和执行回顾",
+        "zh-TW": "一週訓練計畫和執行回顧",
+        "en-US": "A weekly training plan and execution review"
+      },
+      "sections": [
+        {
+          "key": "training_log",
+          "kind": "computed",
+          "labels": {
+            "zh-CN": "训练记录",
+            "zh-TW": "訓練紀錄",
+            "en-US": "Training records"
+          },
+          "renderer": "records"
+        },
+        {
+          "key": "training_plan",
+          "kind": "plan",
+          "labels": {
+            "zh-CN": "训练草案",
+            "zh-TW": "訓練草案",
+            "en-US": "Training draft"
+          }
+        },
+        {
+          "key": "recovery_checks",
+          "kind": "questions",
+          "labels": {
+            "zh-CN": "训练反馈与限制",
+            "zh-TW": "訓練回饋與限制",
+            "en-US": "Training feedback and limits"
+          }
+        }
+      ]
+    }
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_fitness/1.0.0/mod_fitness-1.0.0.clawmod"
+  },
+  "updated": "2026-12-15",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_fitness",
+    "type": "clawmod"
+  }
+}

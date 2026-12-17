@@ -1,0 +1,211 @@
+{
+  "id": "smartfolder-invest-researcher",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "投研顾问",
+  "tagline": "投资研究员 · 提到的投资标的、观点和动作",
+  "summary": "跟踪明确标的、观点和事件，核查来源、时间和反证。不操作账户或交易，不保证收益，无来源不报现价。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:wallet",
+  "accent": "#4F5BFF",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "家庭财务",
+    "投资研究员"
+  ],
+  "partner": {
+    "role": "投资研究员",
+    "line": "跟踪明确标的、观点和事件，核查来源、时间和反证",
+    "group": "person"
+  },
+  "lumi_module": {
+    "id": "invest",
+    "version": 2,
+    "family": "money",
+    "adapter": "rows",
+    "template": "tpl_invest_researcher",
+    "locales": {
+      "zh-CN": {
+        "name": "投研顾问",
+        "line": "提到的投资标的、观点和动作",
+        "strong": [
+          "股票",
+          "标的",
+          "基金",
+          "持仓",
+          "仓位",
+          "加仓",
+          "减仓",
+          "建仓",
+          "估值",
+          "财报",
+          "分红",
+          "止损",
+          "收益率"
+        ],
+        "context": [
+          "股价",
+          "债券",
+          "证券",
+          "买入",
+          "卖出",
+          "观点",
+          "风险",
+          "ETF",
+          "代码"
+        ],
+        "ask": "只收主人明确提到的金融标的、本人观点或动作，不编持仓、价格或建议。",
+        "role": {
+          "name": "投资研究员",
+          "duties": "跟踪明确标的、观点和事件，核查来源、时间和反证",
+          "scenes": [
+            "提到的投资标的、观点和动作"
+          ],
+          "boundaries": "不操作账户或交易，不保证收益，无来源不报现价"
+        }
+      },
+      "zh-TW": {
+        "name": "投研顧問",
+        "line": "提到的投資標的、觀點和動作",
+        "strong": [
+          "股票",
+          "標的",
+          "基金",
+          "持倉",
+          "部位",
+          "加碼",
+          "減碼",
+          "建倉",
+          "估值",
+          "財報",
+          "股利",
+          "停損",
+          "報酬率"
+        ],
+        "context": [
+          "股價",
+          "債券",
+          "證券",
+          "買進",
+          "賣出",
+          "觀點",
+          "風險",
+          "ETF",
+          "代號"
+        ],
+        "ask": "只收主人明確提到的金融標的、本人觀點或動作，不編持倉、價格或建議。",
+        "role": {
+          "name": "投資研究員",
+          "duties": "追蹤明確標的、觀點和事件，核查來源、時間和反證",
+          "scenes": [
+            "提到的投資標的、觀點和動作"
+          ],
+          "boundaries": "不操作帳戶或交易，不保證收益，無來源不報現價"
+        }
+      },
+      "en-US": {
+        "name": "Research desk",
+        "line": "Investment instruments, views and actions mentioned",
+        "strong": [
+          "stock position",
+          "shares",
+          "ETF",
+          "investment fund",
+          "portfolio",
+          "holdings",
+          "buy shares",
+          "sell shares",
+          "valuation",
+          "earnings",
+          "dividend",
+          "stop loss",
+          "yield"
+        ],
+        "context": [
+          "stock",
+          "ticker",
+          "bond",
+          "securities",
+          "buy",
+          "sell",
+          "thesis",
+          "risk",
+          "financial results"
+        ],
+        "ask": "Extract explicit investment instruments and the owner’s views/actions. Do not infer holdings, prices or recommendations.",
+        "role": {
+          "name": "Investment researcher",
+          "duties": "Track instruments, theses and events with sources, timestamps and counter-evidence",
+          "scenes": [
+            "Investment instruments, views and actions mentioned"
+          ],
+          "boundaries": "Do not operate accounts or trade, promise returns or invent live prices"
+        }
+      }
+    },
+    "service": {
+      "record_entity": "research_items",
+      "record_fields": [
+        "instrument",
+        "market",
+        "thesis",
+        "event_at",
+        "evidence_url",
+        "data_as_of",
+        "counter_evidence"
+      ],
+      "deliverables": {
+        "zh-CN": "带来源、时间和反证的标的简报",
+        "zh-TW": "附來源、時間和反證的標的簡報",
+        "en-US": "An instrument brief with sources, timestamps and counter-evidence"
+      },
+      "sections": [
+        {
+          "key": "evidence",
+          "kind": "computed",
+          "labels": {
+            "zh-CN": "标的与观点来源",
+            "zh-TW": "標的與觀點來源",
+            "en-US": "Instruments and thesis sources"
+          },
+          "renderer": "records"
+        },
+        {
+          "key": "analysis",
+          "kind": "facts",
+          "labels": {
+            "zh-CN": "观点核对",
+            "zh-TW": "觀點核對",
+            "en-US": "Thesis review"
+          }
+        },
+        {
+          "key": "uncertainties",
+          "kind": "questions",
+          "labels": {
+            "zh-CN": "证据缺口与反证",
+            "zh-TW": "證據缺口與反證",
+            "en-US": "Evidence gaps and counter-evidence"
+          }
+        }
+      ]
+    }
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_invest_researcher/1.0.0/mod_invest_researcher-1.0.0.clawmod"
+  },
+  "updated": "2026-12-15",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_invest_researcher",
+    "type": "clawmod"
+  }
+}

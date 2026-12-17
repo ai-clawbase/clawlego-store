@@ -11,14 +11,14 @@ try {
   copyFileSync(new URL('./build-store.mjs', import.meta.url), join(fixture, 'scripts/build-store.mjs'))
   const descriptor = { id: 'health', version: 2, template: 'tpl_family_doctor', locales: { 'en-US': { name: 'Health' } } }
   const entry = {
-    id: 'clawtpl-family-doctor', kind: 'tpl', source: 'hosted', name: 'Family doctor',
+    id: 'smartfolder-family-doctor', kind: 'smartfolder', source: 'hosted', name: 'Family doctor',
     tagline: 'Health notes and appointment preparation', version: '1.1.0', category: 'life',
     tags: ['lumi'], author: { name: 'ClawLego' }, license: 'MIT',
-    install: { type: 'clawtpl', url: 'https://download.clawlego.com/tpls/tpl_family_doctor/1.1.0/tpl_family_doctor-1.1.0.clawtpl' },
-    artifact: { asset: 'tpl', id: 'tpl_family_doctor', type: 'clawtpl' },
+    install: { type: 'clawmod', url: 'https://download.clawlego.com/mods/mod_family_doctor/1.1.0/mod_family_doctor-1.1.0.clawmod' },
+    artifact: { asset: 'mod', id: 'mod_family_doctor', type: 'clawmod' },
     partner: { role: 'Family doctor', line: 'Organize health notes' }, lumi_module: descriptor,
   }
-  const directory = join(fixture, 'registry/tpl', entry.id)
+  const directory = join(fixture, 'registry/smartfolder', entry.id)
   mkdirSync(directory, { recursive: true })
   writeFileSync(join(directory, 'clawasset.json'), JSON.stringify(entry))
   execFileSync(process.execPath, [join(fixture, 'scripts/build-store.mjs'), 'out'], { cwd: fixture, stdio: 'pipe' })

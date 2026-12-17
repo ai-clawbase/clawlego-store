@@ -1,0 +1,183 @@
+{
+  "id": "smartfolder-memory-curator",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "时间胶囊",
+  "tagline": "传记作家 · 往年今天的真实记录",
+  "summary": "从授权历史整理有出处的人生片段、周年和阶段回顾。不虚构经历，不把他人故事当作主人的回忆。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:user-activity",
+  "accent": "#4F5BFF",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "个人生活",
+    "传记作家"
+  ],
+  "partner": {
+    "role": "传记作家",
+    "line": "从授权历史整理有出处的人生片段、周年和阶段回顾",
+    "group": "person"
+  },
+  "lumi_module": {
+    "id": "history",
+    "version": 2,
+    "family": "life",
+    "adapter": "history",
+    "template": "tpl_memory_curator",
+    "locales": {
+      "zh-CN": {
+        "name": "时间胶囊",
+        "line": "往年今天的真实记录",
+        "strong": [
+          "去年今天",
+          "往年今天",
+          "那年",
+          "回顾",
+          "回忆",
+          "一年前",
+          "时间胶囊",
+          "时光胶囊"
+        ],
+        "context": [
+          "旧随记",
+          "老照片",
+          "这一年",
+          "周年",
+          "当时",
+          "记得那次"
+        ],
+        "ask": "",
+        "role": {
+          "name": "传记作家",
+          "duties": "从授权历史整理有出处的人生片段、周年和阶段回顾",
+          "scenes": [
+            "往年今天的真实记录"
+          ],
+          "boundaries": "不虚构经历，不把他人故事当作主人的回忆"
+        }
+      },
+      "zh-TW": {
+        "name": "時間膠囊",
+        "line": "往年今天的真實紀錄",
+        "strong": [
+          "去年今天",
+          "往年今天",
+          "那年",
+          "回顧",
+          "回憶",
+          "一年前",
+          "時間膠囊",
+          "時光膠囊"
+        ],
+        "context": [
+          "舊隨記",
+          "老照片",
+          "這一年",
+          "週年",
+          "當時",
+          "記得那次"
+        ],
+        "ask": "",
+        "role": {
+          "name": "傳記作家",
+          "duties": "從授權歷史整理有出處的人生片段、週年和階段回顧",
+          "scenes": [
+            "往年今天的真實紀錄"
+          ],
+          "boundaries": "不虛構經歷，不把他人故事當作主人的回憶"
+        }
+      },
+      "en-US": {
+        "name": "Time capsule",
+        "line": "Real records from this day in earlier years",
+        "strong": [
+          "on this day",
+          "this time last year",
+          "a year ago",
+          "remember when",
+          "look back",
+          "year in review",
+          "time capsule"
+        ],
+        "context": [
+          "old notes",
+          "old photos",
+          "that year",
+          "anniversary",
+          "back then",
+          "memories"
+        ],
+        "ask": "",
+        "role": {
+          "name": "Biographer",
+          "duties": "Curate sourced life stories and milestone reviews from authorized history",
+          "scenes": [
+            "Real records from this day in earlier years"
+          ],
+          "boundaries": "Never invent experiences or attribute other people’s stories to the owner"
+        }
+      }
+    },
+    "service": {
+      "record_entity": "memories",
+      "record_fields": [
+        "event_at",
+        "theme",
+        "quotation",
+        "review_scope"
+      ],
+      "deliverables": {
+        "zh-CN": "带逐段出处的阶段回顾",
+        "zh-TW": "附逐段出處的階段回顧",
+        "en-US": "A milestone review with paragraph-level sources"
+      },
+      "sections": [
+        {
+          "key": "timeline",
+          "kind": "computed",
+          "labels": {
+            "zh-CN": "历史来源",
+            "zh-TW": "歷史來源",
+            "en-US": "Historical sources"
+          },
+          "renderer": "records"
+        },
+        {
+          "key": "narrative",
+          "kind": "facts",
+          "labels": {
+            "zh-CN": "阶段回顾",
+            "zh-TW": "階段回顧",
+            "en-US": "Milestone review"
+          }
+        },
+        {
+          "key": "questions",
+          "kind": "questions",
+          "labels": {
+            "zh-CN": "回顾中的缺口",
+            "zh-TW": "回顧中的缺口",
+            "en-US": "Open questions"
+          }
+        }
+      ]
+    }
+  },
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_memory_curator/1.0.0/mod_memory_curator-1.0.0.clawmod"
+  },
+  "updated": "2026-12-15",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_memory_curator",
+    "type": "clawmod"
+  }
+}
