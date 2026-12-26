@@ -22,7 +22,7 @@
                 <strong>{{ counts.pkg }}</strong><span>智能体包</span>
               </button>
               <button class="stat stat-btn" @click="browse('tpl')">
-                <strong>{{ counts.tpl }}</strong><span>智能体模板</span>
+                <strong>{{ counts.tpl }}</strong><span>空间模板</span>
               </button>
             </div>
           </div>
@@ -271,7 +271,7 @@ const counts = computed(() => ({
 const kindTabs = computed(() => [
   { key: 'all' as const, label: '全部', count: items.value.length },
   { key: 'pkg' as const, label: 'ClawPkg 智能体包', count: counts.value.pkg },
-  { key: 'tpl' as const, label: 'ClawTpl 模板', count: counts.value.tpl },
+  { key: 'tpl' as const, label: '空间模板', count: counts.value.tpl },
   { key: 'mod' as const, label: '智能文件夹', count: counts.value.component },
 ])
 

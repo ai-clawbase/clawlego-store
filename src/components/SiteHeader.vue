@@ -11,8 +11,8 @@
       </router-link>
 
       <nav class="nav-links">
-        <router-link :to="{ path: '/', hash: '#smartspaces' }">智能文件夹</router-link>
-        <router-link :to="{ path: '/', hash: '#business-templates' }">项目模板</router-link>
+        <router-link :to="{ path: '/', query: { kind: 'smartfolder' }, hash: '#all-assets' }">智能文件夹</router-link>
+        <router-link :to="{ path: '/', query: { kind: 'tpl' }, hash: '#all-assets' }">空间模板</router-link>
         <a href="https://clawlego.com" target="_blank" rel="noreferrer">官网</a>
       </nav>
 
