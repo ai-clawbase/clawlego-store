@@ -117,13 +117,13 @@ const installTitle = computed(() => {
       return `已用 v${view.value.installedVersion} 创建实例 · 可用 v${props.item.version} 再创建一个`
     }
     if (scope.value === 'template-library') {
-      return `模板库已添加 v${view.value.installedVersion} · 可升级到 v${props.item.version}`
+      return `已添加应用模板 v${view.value.installedVersion} · 可升级到 v${props.item.version}`
     }
     return `已安装 v${view.value.installedVersion} · 可升级到 v${props.item.version}`
   }
   if (installAction.value === 'installed') {
     if (scope.value === 'new-instance') return `已用 v${view.value.installedVersion || props.item.version} 创建实例`
-    if (scope.value === 'template-library') return `模板库已添加 v${view.value.installedVersion || props.item.version}`
+    if (scope.value === 'template-library') return `已添加应用模板 v${view.value.installedVersion || props.item.version}`
     return `当前实例已安装 v${view.value.installedVersion || props.item.version}`
   }
   return ''

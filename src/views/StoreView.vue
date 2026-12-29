@@ -22,7 +22,7 @@
                 <strong>{{ counts.pkg }}</strong><span>智能体包</span>
               </button>
               <button class="stat stat-btn" @click="browse('tpl')">
-                <strong>{{ counts.tpl }}</strong><span>空间模板</span>
+                <strong>{{ counts.tpl }}</strong><span>智能应用</span>
               </button>
             </div>
           </div>
@@ -46,7 +46,7 @@
           </div>
           <div class="search">
             <Icon icon="material-symbols:search" width="18" />
-            <input v-model="query" type="search" placeholder="搜索智能文件夹、模板…" />
+            <input v-model="query" type="search" placeholder="搜索智能文件夹、智能应用…" />
           </div>
         </div>
 
@@ -113,11 +113,11 @@
               <div class="node-box tpl">
                 ClawTpl
                 <div class="brick-details">
-                  <span>角色人格</span>
-                  <span>专家模版</span>
+                  <span>独立数据</span>
+                  <span>支持多开</span>
                 </div>
               </div>
-              <span>智能体模板</span>
+              <span>智能应用</span>
             </div>
             <div class="arrow"></div>
             <div class="node">
@@ -271,7 +271,7 @@ const counts = computed(() => ({
 const kindTabs = computed(() => [
   { key: 'all' as const, label: '全部', count: items.value.length },
   { key: 'pkg' as const, label: 'ClawPkg 智能体包', count: counts.value.pkg },
-  { key: 'tpl' as const, label: '空间模板', count: counts.value.tpl },
+  { key: 'tpl' as const, label: '智能应用', count: counts.value.tpl },
   { key: 'mod' as const, label: '智能文件夹', count: counts.value.component },
 ])
 
@@ -295,7 +295,7 @@ const filtered = computed(() => {
     }
     if (activeCat.value !== 'all' && i.category !== activeCat.value) return false
     if (q) {
-      const hay = [i.name, i.tagline, i.summary, ...i.tags].join(' ').toLowerCase()
+      const hay = [i.kind === 'tpl' ? '智能应用 应用模板 空间模板 ClawTpl' : '', i.name, i.tagline, i.summary, ...i.tags].join(' ').toLowerCase()
       if (!hay.includes(q)) return false
     }
     return true

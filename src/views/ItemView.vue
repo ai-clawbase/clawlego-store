@@ -242,7 +242,7 @@ const scope = computed(() => item.value ? installScopeOf(item.value.kind) : 'ins
 const installLead = computed(() => {
   if (installAction.value === 'upgradable') {
     if (scope.value === 'template-library') {
-      return `模板库已添加 v${view.value.installedVersion}，可升级到 v${item.value?.version}。`
+      return `已添加应用模板 v${view.value.installedVersion}，可升级到 v${item.value?.version}。`
     }
     if (scope.value === 'new-instance') {
       return `已用 v${view.value.installedVersion} 创建过实例，可使用 v${item.value?.version} 再创建一个新实例。`
@@ -253,7 +253,7 @@ const installLead = computed(() => {
     return `当前实例已安装 v${view.value.installedVersion}，可升级到 v${item.value?.version}：`
   }
   if (scope.value === 'template-library') {
-    return '添加后会加入 ClawLego 的新建实例模板库：'
+    return '添加到 ClawLego 的「智能应用」后，可创建多份独立的应用伙伴。'
   }
   if (scope.value === 'new-instance') {
     return '安装后会自动创建一个全新的 ClawLego 实例：'
@@ -283,21 +283,21 @@ const installLabel = computed(() => {
 
 const installFoot = computed(() => {
   if (scope.value === 'new-instance') return '创建独立实例，不会修改当前实例。'
-  if (scope.value === 'template-library') return '添加后可在“新建实例”的模板列表中选择。'
+  if (scope.value === 'template-library') return '添加后，在「智能应用」中选择「创建」或「再建一个」。'
   if (item.value?.kind === 'clawapp') return '校验 .clawapp 后装入当前实例，完成即可打开。'
   return '直接装入当前实例，无需离开本页。'
 })
 
 const upgradeFoot = computed(() => {
   if (scope.value === 'new-instance') return '新版本会创建另一个独立实例，已有实例不受影响。'
-  if (scope.value === 'template-library') return '升级只更新软件模板库，不修改已创建实例。'
+  if (scope.value === 'template-library') return '升级只更新应用模板，已创建的智能应用伙伴保持原版本。'
   if (item.value?.kind === 'clawapp') return '升级会迁移并校验暂存数据，成功后原子切换；失败保持旧版本。'
   return '升级会用新版本覆盖当前实例里的同名文件。'
 })
 
 const browserInstallLead = computed(() => {
   if (scope.value === 'new-instance') return '请在 ClawLego 桌面 App 中安装；完成后会自动创建一个新实例。'
-  if (scope.value === 'template-library') return '请在 ClawLego 桌面 App 中添加；完成后会加入新建实例模板库。'
+  if (scope.value === 'template-library') return '请在 ClawLego 桌面端添加，完成后可在「智能应用」中创建伙伴。'
   if (item.value?.kind === 'clawapp') return '可下载 .clawapp 分发包；在 ClawLego 桌面 App 内可一键安装并打开。'
   return '在 ClawLego 桌面 App 的“商店”里打开本条目，即可一键安装到当前实例。'
 })

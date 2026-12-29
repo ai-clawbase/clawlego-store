@@ -78,7 +78,7 @@ export interface StoreIndex {
 export const KIND_LABEL: Record<ItemKind, string> = {
   brick: 'ClawBit 智能原子',
   mod: 'ClawMod 智能组件',
-  tpl: 'ClawTpl 智能体模板',
+  tpl: '智能应用',
   pkg: 'ClawPkg 智能体包',
   smartfolder: '智能文件夹',
   projtpl: '项目模板',
@@ -88,7 +88,7 @@ export const KIND_LABEL: Record<ItemKind, string> = {
 export const KIND_SHORT: Record<ItemKind, string> = {
   brick: 'ClawBit',
   mod: '组件',
-  tpl: '模板',
+  tpl: '智能应用',
   pkg: '智能体',
   smartfolder: '文件夹',
   projtpl: '业务',
