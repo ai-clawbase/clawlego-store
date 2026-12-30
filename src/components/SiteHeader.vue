@@ -1,75 +1,52 @@
 <template>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <router-link to="/" class="brand">
-        <span class="brand-mark">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M5 7h14M5 12h14M5 17h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
-          </svg>
-        </span>
-        <span class="brand-text">ClawLego <em>商店</em></span>
-      </router-link>
-
-      <nav class="nav-links">
-        <router-link :to="{ path: '/', query: { kind: 'smartfolder' }, hash: '#all-assets' }">智能文件夹</router-link>
-        <router-link :to="{ path: '/', query: { kind: 'tpl' }, hash: '#all-assets' }">智能应用</router-link>
-        <a href="https://clawlego.com" target="_blank" rel="noreferrer">官网</a>
+  <header class="nav" :class="{ embedded }">
+    <div class="wrap in">
+      <router-link v-if="!embedded" to="/" class="brand">ClawLego 商店</router-link>
+      <nav aria-label="商店">
+        <router-link v-for="t in tabs" :key="t.key" :to="{ path: '/', query: t.key ? { kind: t.key } : {} }" :class="{ on: on === t.key }" :aria-current="on === t.key ? 'page' : undefined">{{ t.label }}</router-link>
       </nav>
-
-      <a class="btn btn-primary" href="https://clawlego.com" target="_blank" rel="noreferrer">
-        下载 ClawLego
-      </a>
+      <form class="find" role="search" @submit.prevent>
+        <Icon icon="carbon:search" width="16" aria-hidden="true" />
+        <input :value="route.query.q || ''" type="search" placeholder="搜索" aria-label="搜索商店" @input="find(($event.target as HTMLInputElement).value)" />
+      </form>
     </div>
   </header>
 </template>
 
-<style scoped>
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--line);
-}
-.nav-inner {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  height: 64px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 17px;
-  letter-spacing: -0.01em;
-}
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--primary);
-  box-shadow: 0 4px 12px rgba(79, 91, 255, 0.32);
-}
-.brand-text em {
-  font-style: normal;
-  color: var(--primary);
-}
-.nav-links {
-  display: flex;
-  gap: 22px;
-  margin-left: auto;
-  font-size: 14.5px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-.nav-links a:hover { color: var(--primary); }
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { Icon } from '@iconify/vue'
+import { embedded } from '../catalog'
 
-@media (max-width: 680px) {
-  .nav-links { display: none; }
+const route = useRoute()
+const router = useRouter()
+const tabs = [{ key: '', label: '精选' }, { key: 'tpl', label: '智能应用' }, { key: 'smartfolder', label: '智能文件夹' }]
+const on = computed(() => (route.name !== 'store' || route.query.q ? null : route.query.kind === 'smartspace' || route.query.category === 'smartspace' ? 'smartfolder' : String(route.query.kind || '')))
+function find(q: string) {
+  const to = { path: '/', query: q.trim() ? { q } : {} }
+  // 接着打字时不留下一串历史
+  void (route.query.q ? router.replace(to) : router.push(to))
+}
+</script>
+
+<style scoped>
+.nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+.in { display: flex; align-items: center; gap: 28px; min-height: 56px; }
+.brand { font-size: 17px; font-weight: 600; white-space: nowrap; }
+nav { display: flex; gap: 4px; }
+nav a { padding: 6px 12px; border-radius: 8px; font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+nav a:hover { color: var(--ink); }
+nav a.on { background: var(--act-bg); color: var(--ink); font-weight: 600; }
+.embedded nav { margin-left: -12px; }
+.find { margin-left: auto; display: flex; align-items: center; gap: 8px; width: 220px; height: 34px; padding: 0 12px; border-radius: 10px; background: var(--act-bg); color: var(--ink-3); }
+.find:focus-within { outline: 3px solid color-mix(in srgb, var(--solid) 45%, transparent); }
+.find input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 14px; color: var(--ink); }
+.find input::placeholder { color: var(--ink-3); }
+@media (max-width: 760px) {
+  .in { flex-wrap: wrap; gap: 8px 12px; padding-top: 10px; padding-bottom: 10px; }
+  .find { width: auto; flex: 1; min-width: 120px; font-size: 16px; }
+  nav { order: 3; flex-basis: 100%; margin-left: -12px; }
+  .find input { font-size: 16px; }
 }
 </style>

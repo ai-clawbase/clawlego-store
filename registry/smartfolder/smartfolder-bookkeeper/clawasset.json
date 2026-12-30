@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "记账",
-  "tagline": "家庭会计师 · 发生过的钱，约数和省略也保留",
+  "tagline": "说一句就记一笔，月底给你一份账",
   "summary": "核对收支、币种、退款和重复账，交付可复算的家庭月报。不操作支付账户，不跨币种直接相加，不把预算当支出。",
   "version": "1.0.0",
   "category": "life",
@@ -13,7 +13,7 @@
   },
   "license": "MIT",
   "icon": "carbon:wallet",
-  "accent": "#4F5BFF",
+  "accent": "#1F9D6B",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -207,5 +207,20 @@
     "asset": "mod",
     "id": "mod_bookkeeper",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "从你说的话里记下金额、币种和分类",
+    "核对退款和重复的账",
+    "按币种出月度收支，和预算比一比"
+  ],
+  "examples": [
+    "中午吃饭花了 86",
+    "这个月外出吃饭一共多少？"
+  ],
+  "bounds": [
+    "不碰你的支付账户",
+    "不把不同币种直接相加",
+    "不把预算算成已经花的钱"
+  ],
+  "sort": 60
 }

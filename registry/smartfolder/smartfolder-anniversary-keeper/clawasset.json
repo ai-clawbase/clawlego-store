@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "纪念日",
-  "tagline": "礼宾管家 · 记得的日子，也留住大概时间",
+  "tagline": "记住生日和纪念日，提前帮你筹备",
   "summary": "维护生日与周年的日期、历法和筹备提醒。日期不明先列缺口，不把一次性预约变成纪念日。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:favorite",
-  "accent": "#4F5BFF",
+  "icon": "carbon:event",
+  "accent": "#E8556D",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -182,5 +182,18 @@
     "asset": "mod",
     "id": "mod_anniversary_keeper",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "记下生日、周年和入职日，农历也行",
+    "每次列出未来 30 天的日子和筹备清单",
+    "只记得大概哪天也能先存着，标成待确认"
+  ],
+  "examples": [
+    "我妈生日是农历八月十二",
+    "下个月有哪些纪念日？"
+  ],
+  "bounds": [
+    "日期不清楚时先问你，不会猜",
+    "不会把一次性的预约当成纪念日"
+  ]
 }

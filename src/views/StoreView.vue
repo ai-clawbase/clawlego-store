@@ -1,715 +1,88 @@
 <template>
-  <div class="page">
-    <SiteHeader />
+  <SiteHeader />
+  <main class="wrap">
+    <p v-if="state === 'loading' && !items.length" class="say" role="status">正在打开商店…</p>
+    <div v-else-if="state === 'failed' && !items.length" class="say" role="alert"><p>商店暂时打不开，请检查网络。</p><button class="link" @click="loadCatalog(true)">重试</button></div>
 
-    <main>
-      <!-- Hero — lead with the installable component family. -->
-      <section class="hero">
-        <div class="wrap">
-          <span class="kicker">CLAWLEGO STORE</span>
-          <h1 class="hero-title">把成熟做法，<br />装成会思考的智能文件夹。</h1>
-          <p class="hero-sub">
-            智能文件夹让目录长出智能，把成熟做法装进文件夹，装上即用。
-          </p>
-          <div class="hero-stats">
-            <div class="stat-group lead">
-              <button class="stat stat-btn primary" @click="browseComponentClass('smartfolder')">
-                <strong>{{ counts.smartfolder }}</strong><span>智能文件夹</span>
-              </button>
-            </div>
-            <div class="stat-group blocks">
-              <button class="stat stat-btn" @click="browse('pkg')">
-                <strong>{{ counts.pkg }}</strong><span>智能体包</span>
-              </button>
-              <button class="stat stat-btn" @click="browse('tpl')">
-                <strong>{{ counts.tpl }}</strong><span>智能应用</span>
-              </button>
-            </div>
-          </div>
-        </div>
+    <template v-else-if="q">
+      <h1>“{{ q }}”</h1>
+      <ul v-if="found.length" class="rows"><ItemRow v-for="i in found" :key="i.id" :item="i" /></ul>
+      <p v-else class="say">没有找到。换个词试试，比如“记账”“行程”。</p>
+    </template>
+
+    <template v-else-if="only">
+      <h1>{{ only.title }}</h1><p class="line">{{ only.line }}</p>
+      <ul class="rows"><ItemRow v-for="i in shelfOf(only.kind)" :key="i.id" :item="i" /></ul>
+    </template>
+
+    <template v-else>
+      <h1 v-if="!embedded">精选</h1>
+      <div v-if="featured.length" class="feats" :class="`n${featured.length}`">
+        <router-link v-for="i in featured" :key="i.id" class="feat" :to="`/item/${i.kind}/${i.id}`" :style="{ '--c': i.accent }">
+          <span class="kick">{{ i.feature?.kicker || KIND_LABEL[i.kind] }}</span>
+          <h2>{{ i.feature?.title || i.name }}</h2>
+          <p>{{ i.feature?.text || i.tagline }}</p>
+          <span v-if="i.examples?.length" class="talk" aria-hidden="true"><q v-for="e in i.examples.slice(0, 2)" :key="e">{{ e }}</q></span>
+          <span class="who"><AppIcon :item="i" :size="40" /><span><b>{{ i.name }}</b><span>{{ i.tagline }}</span></span><GetButton :item="i" /></span>
+        </router-link>
+      </div>
+      <section v-for="s in shelves" :key="s.kind">
+        <div class="head"><h2>{{ s.title }}</h2><p class="line">{{ s.line }}</p></div>
+        <ul class="rows"><ItemRow v-for="i in shelfOf(s.kind)" :key="i.id" :item="i" /></ul>
       </section>
-
-      <!-- Catalog — building blocks & everything else -->
-      <section id="all-assets" ref="catalogEl" class="wrap catalog anchor-section">
-        <h2 class="catalog-title">全部资产</h2>
-        <div class="toolbar">
-          <div class="tabs">
-            <button
-              v-for="t in kindTabs"
-              :key="t.key"
-              class="tab"
-              :class="{ on: activeKind === t.key }"
-              @click="selectKind(t.key)"
-            >
-              {{ t.label }}<i>{{ t.count }}</i>
-            </button>
-          </div>
-          <div class="search">
-            <Icon icon="material-symbols:search" width="18" />
-            <input v-model="query" type="search" placeholder="搜索智能文件夹、智能应用…" />
-          </div>
-        </div>
-
-        <div v-if="categories.length > 1" class="cats">
-          <button
-            v-for="c in categories"
-            :key="c.key"
-            class="chip"
-            :class="{ on: activeCat === c.key }"
-            @click="activeCat = c.key"
-          >
-            {{ c.label }}
-          </button>
-        </div>
-
-        <p v-if="loading" class="state">正在加载商店目录…</p>
-        <p v-else-if="error" class="state err">{{ error }}</p>
-        <p v-else-if="!filtered.length" class="state">没有匹配的资产。</p>
-
-        <template v-else>
-          <div class="grid">
-            <ItemCard v-for="it in pagedCatalog" :key="`${it.kind}/${it.id}`" :item="it" />
-          </div>
-          <Pager v-model:page="catalogPage" :page-count="catalogPageCount" />
-        </template>
-      </section>
-
-      <!-- Visual Hierarchy Diagram -->
-      <section class="wrap guide">
-        <div class="guide-inner">
-          <div class="guide-text">
-            <h2>自由拼搭，组装您的智能体</h2>
-            <p>
-              我们把复杂的智能体拆解为标准化的智能原子。从最基本的「智能原子」起步，
-              一路拼到开箱即用的「智能体包」。
-            </p>
-          </div>
-          <div class="diagram">
-            <div class="node">
-              <div class="node-box brick">
-                ClawBit
-                <div class="brick-details">
-                  <span>提示词</span>
-                  <span>技能</span>
-                  <span>知识库</span>
-                </div>
-              </div>
-              <span>智能原子</span>
-            </div>
-            <div class="arrow"></div>
-            <div class="node">
-              <div class="node-box mod">
-                ClawMod
-                <div class="brick-details">
-                  <span>业务场景</span>
-                  <span>工作流</span>
-                  <span>数字员工</span>
-                </div>
-              </div>
-              <span>智能组件</span>
-            </div>
-            <div class="arrow"></div>
-            <div class="node">
-              <div class="node-box tpl">
-                ClawTpl
-                <div class="brick-details">
-                  <span>独立数据</span>
-                  <span>支持多开</span>
-                </div>
-              </div>
-              <span>智能应用</span>
-            </div>
-            <div class="arrow"></div>
-            <div class="node">
-              <div class="node-box pkg">
-                ClawPkg
-                <div class="brick-details">
-                  <span>完整实例</span>
-                  <span>开箱即用</span>
-                </div>
-              </div>
-              <span>智能体包</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <SiteFooter />
-  </div>
+    </template>
+  </main>
+  <SiteFooter />
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch, nextTick } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { Icon } from '@iconify/vue'
-import SiteHeader from '../components/SiteHeader.vue'
+import AppIcon from '../components/AppIcon.vue'
+import GetButton from '../components/GetButton.vue'
+import ItemRow from '../components/ItemRow.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-import ItemCard from '../components/ItemCard.vue'
-import Pager from '../components/Pager.vue'
-import type { StoreIndex, StoreItem, ItemKind } from '../types'
-import { CATEGORY_LABEL } from '../types'
-import { usePagination } from '../usePagination'
-import { fetchLatestResources, withLatestResources } from '../services/updateService'
+import SiteHeader from '../components/SiteHeader.vue'
+import { SHELVES, embedded, items, loadCatalog, search, shelfOf, state } from '../catalog'
+import { KIND_LABEL } from '../types'
 
 const route = useRoute()
-
-type CatalogKind = 'all' | 'pkg' | 'tpl' | 'mod'
-type ComponentClass = 'all' | 'mod' | 'brick' | 'smartfolder' | 'projtpl' | 'clawapp'
-
-const index = ref<StoreIndex | null>(null)
-const loading = ref(true)
-const error = ref('')
-
-const activeKind = ref<CatalogKind>('all')
-const activeComponentClass = ref<ComponentClass>('all')
-const activeCat = ref<'all' | string>('all')
-const query = ref('')
-
-const catalogEl = ref<HTMLElement | null>(null)
-
-const COMPONENT_KINDS: ItemKind[] = ['smartfolder']
-
-function isComponentKind(kind: ItemKind) {
-  return COMPONENT_KINDS.includes(kind)
-}
-
-function scrollToEl(resolve: () => HTMLElement | null) {
-  nextTick(() => resolve()?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-}
-
-function scrollToCatalog() {
-  scrollToEl(() => catalogEl.value)
-}
-
-function selectKind(kind: CatalogKind) {
-  activeKind.value = kind
-  if (kind !== 'mod') activeComponentClass.value = 'all'
-}
-
-function browse(kind: Exclude<CatalogKind, 'all'>) {
-  selectKind(kind)
-  scrollToCatalog()
-}
-
-function browseComponentClass(kind: ComponentClass) {
-  activeKind.value = 'mod'
-  activeComponentClass.value = kind
-  scrollToCatalog()
-}
-
-// Deep-link the tab from the URL. ClawShell links here as
-// `/store?kind=smartfolder` (and legacy `?kind=smartspace` / `?category=smartspace`
-// from earlier builds) when the user clicks "去商店查找更多智能文件夹模板".
-const KNOWN_KINDS: ItemKind[] = ['tpl', 'pkg', 'smartfolder']
-function syncFromRoute() {
-  // Legacy alias: the store item kind was renamed smartspace → smartfolder.
-  const rawKind = route.query.kind
-  const k = rawKind === 'smartspace' ? 'smartfolder' : rawKind
-  if (typeof k === 'string' && (KNOWN_KINDS as string[]).includes(k)) {
-    if (k === 'pkg' || k === 'tpl') {
-      selectKind(k)
-      if (!route.hash) scrollToCatalog()
-    } else {
-      activeKind.value = 'mod'
-      activeComponentClass.value = k as ComponentClass
-      if (!route.hash) scrollToCatalog()
-    }
-  }
-  // Legacy alias: ?category=smartspace → 智能文件夹 tab.
-  if (route.query.category === 'smartspace') {
-    activeKind.value = 'mod'
-    activeComponentClass.value = 'smartfolder'
-    if (!route.hash) scrollToCatalog()
-  }
-
-  if (route.hash === '#smartspaces' || route.hash === '#business-templates' || route.hash === '#software-assets') scrollToCatalog()
-  else if (route.hash === '#all-assets') scrollToCatalog()
-}
-watch(() => route.fullPath, syncFromRoute, { immediate: true })
-
-onMounted(async () => {
-  syncFromRoute()
-  try {
-    const res = await fetch('/store/index.json', { cache: 'no-cache' })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const idx = (await res.json()) as StoreIndex
-    // 运行时把更新服务里每个 clawmod 组件的「最新版」覆盖到目录条目上，
-    // 这样发新版后无需重建商店即可关联到最新 R2 下载地址（失败则沿用静态版本）。
-    const latest = await fetchLatestResources()
-    idx.items = withLatestResources(idx.items, latest)
-    index.value = idx
-  } catch (e) {
-    error.value = '无法加载商店目录：' + (e instanceof Error ? e.message : String(e))
-  } finally {
-    loading.value = false
-  }
+const q = computed(() => String(route.query.q || '').trim())
+const found = computed(() => search(q.value))
+// 早先的桌面用 kind=smartspace / category=smartspace 直达智能文件夹
+const only = computed(() => {
+  const k = route.query.kind === 'smartspace' || route.query.category === 'smartspace' ? 'smartfolder' : route.query.kind
+  return SHELVES.find((s) => s.kind === k)
 })
-
-// 组件类（ClawMod / ClawBit / 项目模板 / 轻应用）暂不在商店页显示，只留智能文件夹；
-// 目录数据与 /store/ 接口不动，仅在前端过滤。
-const HIDDEN_KINDS: ItemKind[] = ['mod', 'brick', 'projtpl', 'clawapp']
-
-const items = computed<StoreItem[]>(() =>
-  (index.value?.items ?? []).filter((i) => !HIDDEN_KINDS.includes(i.kind)),
-)
-
-const counts = computed(() => ({
-  pkg: items.value.filter((i) => i.kind === 'pkg').length,
-  tpl: items.value.filter((i) => i.kind === 'tpl').length,
-  mod: items.value.filter((i) => i.kind === 'mod').length,
-  brick: items.value.filter((i) => i.kind === 'brick').length,
-  smartfolder: items.value.filter((i) => i.kind === 'smartfolder').length,
-  projtpl: items.value.filter((i) => i.kind === 'projtpl').length,
-  clawapp: items.value.filter((i) => i.kind === 'clawapp').length,
-  component: items.value.filter((i) => isComponentKind(i.kind)).length,
-}))
-
-// Catalog tabs surface the packaging levels. Smart folders, project templates
-// and LightApps are component delivery forms alongside ClawMod and ClawBit.
-const kindTabs = computed(() => [
-  { key: 'all' as const, label: '全部', count: items.value.length },
-  { key: 'pkg' as const, label: 'ClawPkg 智能体包', count: counts.value.pkg },
-  { key: 'tpl' as const, label: '智能应用', count: counts.value.tpl },
-  { key: 'mod' as const, label: '智能文件夹', count: counts.value.component },
-])
-
-const categories = computed(() => {
-  const present = new Set(items.value.map((i) => i.category))
-  const list: { key: string; label: string }[] = [{ key: 'all', label: '全部分类' }]
-  for (const key of Object.keys(CATEGORY_LABEL)) {
-    if (present.has(key)) list.push({ key, label: CATEGORY_LABEL[key] })
-  }
-  return list
-})
-
-const filtered = computed(() => {
-  const q = query.value.trim().toLowerCase()
-  return items.value.filter((i) => {
-    if (activeKind.value === 'pkg' && i.kind !== 'pkg') return false
-    if (activeKind.value === 'tpl' && i.kind !== 'tpl') return false
-    if (activeKind.value === 'mod') {
-      if (!isComponentKind(i.kind)) return false
-      if (activeComponentClass.value !== 'all' && i.kind !== activeComponentClass.value) return false
-    }
-    if (activeCat.value !== 'all' && i.category !== activeCat.value) return false
-    if (q) {
-      const hay = [i.kind === 'tpl' ? '智能应用 应用模板 空间模板 ClawTpl' : '', i.name, i.tagline, i.summary, ...i.tags].join(' ').toLowerCase()
-      if (!hay.includes(q)) return false
-    }
-    return true
-  })
-})
-
-// Each grid pages rather than rendering its whole set at once.
-const { paged: pagedCatalog, page: catalogPage, pageCount: catalogPageCount } =
-  usePagination(filtered, 12)
-
-// Any change to the catalog filters jumps back to its first page.
-watch([activeKind, activeComponentClass, activeCat, query], () => {
-  catalogPage.value = 1
-})
+const featured = computed(() => items.value.filter((i) => i.feature).slice(0, 3))
+const shelves = computed(() => SHELVES.filter((s) => shelfOf(s.kind).length))
+onMounted(() => { document.title = 'ClawLego 商店'; void loadCatalog() })
 </script>
 
 <style scoped>
-.hero {
-  padding: 76px 0 56px;
-  background:
-    radial-gradient(900px 360px at 78% -8%, rgba(79, 91, 255, 0.10), transparent 70%),
-    var(--bg-3);
-  border-bottom: 1px solid var(--line);
-}
-.hero-title {
-  margin-top: 18px;
-  font-size: 52px;
-  line-height: 1.08;
-  letter-spacing: -0.028em;
-  font-weight: 800;
-}
-.hero-sub {
-  margin-top: 20px;
-  max-width: 640px;
-  font-size: 17px;
-  color: var(--ink-2);
-  line-height: 1.6;
-}
-.hero-stats {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 28px 48px;
-  margin-top: 34px;
-  flex-wrap: wrap;
-}
-.stat-group {
-  display: flex;
-  gap: 36px;
-  flex-wrap: wrap;
-}
-/* Keep the building-block trio hugging the right edge even when wrapped. */
-.stat-group.blocks { margin-left: auto; }
-.stat { display: flex; align-items: baseline; gap: 8px; }
-.stat-btn {
-  border: 0;
-  background: transparent;
-  font-family: inherit;
-  cursor: pointer;
-  padding: 0;
-  transition: opacity .14s;
-}
-.stat-btn:hover { opacity: .62; }
-.stat strong {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.stat-btn.primary strong { color: var(--primary); }
-.stat span { font-size: 13.5px; color: var(--ink-3); font-weight: 600; }
-.stat-btn.primary span { color: var(--primary-ink); }
+main { padding-top: 32px; padding-bottom: 24px; }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; margin-bottom: 20px; }
+h1 + .line { margin: -14px 0 20px; }
+.line { color: var(--ink-3); }
+.say { padding: 72px 0; text-align: center; color: var(--ink-3); }
+section { margin-top: 44px; }
+.head { margin-bottom: 12px; } .head h2 { font-size: 22px; font-weight: 700; }
+.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 32px; }
 
-.anchor-section { scroll-margin-top: 88px; }
-
-/* Featured smart folders */
-.featured { padding-top: 56px; }
-.biz-featured { padding-top: 64px; }
-.featured-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-}
-.kicker {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--primary);
-}
-.featured-head h2 {
-  margin-top: 10px;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.featured-head p {
-  margin-top: 10px;
-  max-width: 620px;
-  font-size: 15px;
-  color: var(--ink-3);
-  line-height: 1.6;
-}
-.ghost-btn {
-  flex-shrink: 0;
-  height: 38px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: all .14s;
-}
-.ghost-btn:hover { border-color: var(--primary); color: var(--primary); }
-.feat-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-  margin-top: 22px;
-  list-style: none;
-  padding: 0;
-}
-.feat-points li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-.feat-points li svg { color: var(--primary); }
-.software-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 24px;
-}
-.software-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink-2);
-  font-family: var(--font-sans);
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.software-tab.on {
-  border-color: transparent;
-  background: var(--primary-soft);
-  color: var(--primary-ink);
-}
-.software-tab i {
-  font-style: normal;
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--bg-2);
-  color: var(--ink-3);
-}
-.software-tab.on i { background: rgba(79, 91, 255, .12); color: var(--primary-ink); }
-
-.catalog { padding-top: 64px; }
-.catalog-title {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 20px;
-}
-.toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-.tab {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 38px;
-  padding: 0 15px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: all .14s;
-}
-.tab:hover { border-color: var(--ink-4); }
-.tab.on {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-.tab i {
-  font-style: normal;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--bg-2);
-  color: var(--ink-3);
-}
-.tab.on i { background: rgba(255, 255, 255, 0.18); color: #fff; }
-.subtabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-.subtab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-3);
-  cursor: pointer;
-  transition: all .14s;
-}
-.subtab:hover { border-color: var(--ink-4); color: var(--ink-2); }
-.subtab.on {
-  background: var(--primary-soft);
-  border-color: transparent;
-  color: var(--primary-ink);
-}
-.subtab i {
-  font-style: normal;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--bg-2);
-  color: var(--ink-3);
-}
-.subtab.on i { background: rgba(79, 91, 255, 0.12); color: var(--primary-ink); }
-.search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink-4);
-  min-width: 240px;
-}
-.search input {
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--ink);
-  width: 100%;
-}
-.cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-.chip {
-  height: 30px;
-  padding: 0 13px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-3);
-  cursor: pointer;
-  transition: all .14s;
-}
-.chip:hover { border-color: var(--ink-4); }
-.chip.on {
-  background: var(--primary-soft);
-  border-color: transparent;
-  color: var(--primary-ink);
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 18px;
-  margin-top: 24px;
-}
-.state {
-  margin-top: 48px;
-  text-align: center;
-  color: var(--ink-3);
-  font-size: 15px;
-}
-.state.err { color: #DC2626; }
-
-.guide { margin-top: 80px; }
-.guide-inner {
-  padding: 48px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  text-align: center;
-}
-.guide-text h2 { font-size: 24px; font-weight: 800; }
-.guide-text p {
-  margin-top: 12px;
-  color: var(--ink-3);
-  font-size: 16px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.diagram {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 48px;
-  flex-wrap: wrap;
-}
-.node {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-.node-box {
-  width: 104px;
-  min-height: 128px;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 12px 8px;
-  font-weight: 800;
-  color: #fff;
-  font-size: 13px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  position: relative;
-  transition: transform .2s;
-}
-.node-box:hover { transform: translateY(-4px); }
-
-.brick { background: #94A3B8; }
-.mod { background: #6366F1; }
-.tpl { background: #8B5CF6; }
-.pkg { background: #4F5BFF; }
-
-.brick-details {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 10px;
-  width: 100%;
-}
-.brick-details span {
-  font-size: 10px;
-  font-weight: 500;
-  background: rgba(255, 255, 255, 0.2);
-  padding: 3px 4px;
-  border-radius: 4px;
-  color: #fff;
-  white-space: nowrap;
-  text-align: center;
-  line-height: 1.2;
-}
-.arrow {
-  width: 24px;
-  height: 2px;
-  background: var(--line);
-  position: relative;
-  margin-top: 56px;
-}
-.arrow::after {
-  content: '';
-  position: absolute;
-  right: -2px;
-  top: -4px;
-  width: 0;
-  height: 0;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 8px solid var(--line);
-}
-
-@media (max-width: 680px) {
-  .hero { padding: 52px 0 40px; }
-  .hero-title { font-size: 38px; }
-  .hero-stats { gap: 22px 28px; justify-content: flex-start; }
-  .stat-group { gap: 22px 28px; }
-  .stat-group.blocks { margin-left: 0; }
-  .featured-head { flex-direction: column; align-items: flex-start; }
-  .search { flex: 1; min-width: 0; }
-}
+.feats { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+.feats.n1 { grid-template-columns: 1fr; }
+.feats.n3 .feat:first-child { grid-column: 1 / -1; }
+.feat { display: flex; flex-direction: column; min-width: 0; border-radius: 20px; overflow: hidden; color: #fff; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 74%, #000), color-mix(in srgb, var(--c) 46%, #000)); transition: transform .2s; }
+.feat:hover { transform: scale(1.006); }
+.feat > .kick, .feat > h2, .feat > p, .talk { margin-left: 24px; margin-right: 24px; }
+.kick { margin-top: 22px; font-size: 13px; font-weight: 600; opacity: .86; }
+.feat h2 { margin-top: 4px; font-size: 26px; line-height: 1.25; font-weight: 700; }
+.feat p { margin-top: 8px; max-width: 34em; opacity: .92; }
+.talk { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; margin-bottom: 24px; }
+.talk q { quotes: none; padding: 7px 13px; border-radius: 16px 16px 4px 16px; background: rgb(255 255 255 / .17); font-size: 14px; }
+.who { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: rgb(0 0 0 / .2); }
+.who > span:nth-child(2) { flex: 1; min-width: 0; display: grid; font-size: 13px; } .who b { font-size: 14px; font-weight: 600; }
+.who > span:nth-child(2) > span { opacity: .84; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who :deep(.get) { background: rgb(255 255 255 / .94); color: #1d1d1f; } .who :deep(.get:disabled) { background: rgb(255 255 255 / .16); color: #fff; }
+@media (max-width: 760px) { main { padding-top: 22px; } h1 { font-size: 28px; } .feats { grid-template-columns: 1fr; gap: 16px; } .feat h2 { font-size: 23px; } .rows { grid-template-columns: 1fr; } }
 </style>

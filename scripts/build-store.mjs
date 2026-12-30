@@ -172,6 +172,9 @@ for (const kind of KINDS) {
     if (m.category && !CATEGORIES.includes(m.category)) {
       fail(ref, `unknown category "${m.category}" (allowed: ${CATEGORIES.join(', ')})`)
     }
+    for (const f of ['points', 'examples', 'bounds', 'screenshots']) {
+      if (m[f] !== undefined && !(Array.isArray(m[f]) && m[f].every((x) => typeof x === 'string' && x))) fail(ref, `${f} must be a list of sentences`)
+    }
     // `source` is orthogonal to `kind`: any tier may be hosted or referenced.
     const hosted = m.source === 'hosted'
     if (!['hosted', 'reference'].includes(m.source)) {
@@ -334,6 +337,14 @@ for (const kind of KINDS) {
       install: m.install || null,
       app: m.app || null,
       partner: m.partner || null,
+      points: m.points || [],
+      examples: m.examples || [],
+      bounds: m.bounds || [],
+      screenshots: m.screenshots || [],
+      feature: m.feature || null,
+      sort: m.sort || 0,
+      minDesktop: m.min_desktop || '',
+      releaseNotes: m.release_notes || '',
       ...(m.lumi_module ? { lumi_module: m.lumi_module } : {}),
     })
   }
@@ -379,7 +390,7 @@ if (manifestOnly) {
   process.exit(0)
 }
 
-items.sort((a, b) => (b.updated || '').localeCompare(a.updated || ''))
+items.sort((a, b) => b.sort - a.sort || (b.updated || '').localeCompare(a.updated || '') || a.id.localeCompare(b.id))
 
 const index = {
   schema: 'clawlego-store/v1',

@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "待办",
-  "tagline": "私人助理 · 明确要做的事和进展",
+  "tagline": "答应过的事，一件都不落下",
   "summary": "把明确的承诺、截止和依赖整理成每日行动，跟踪完成情况。不编造截止，不替主人向他人作承诺。",
   "version": "1.0.0",
   "category": "life",
@@ -13,7 +13,7 @@
   },
   "license": "MIT",
   "icon": "carbon:task",
-  "accent": "#4F5BFF",
+  "accent": "#2F7CF6",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -195,5 +195,19 @@
     "asset": "mod",
     "id": "mod_task_keeper",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "从你说的话里记下要做的事和截止时间",
+    "每天给你一张行动清单",
+    "标出哪件要等另一件先做完"
+  ],
+  "examples": [
+    "周五前把合同发给老王",
+    "今天先做哪几件？"
+  ],
+  "bounds": [
+    "没说截止时间就不会编一个",
+    "不会替你答应别人"
+  ],
+  "sort": 55
 }

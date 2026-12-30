@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "健身私教",
-  "tagline": "私人教练 · 练了什么、练了多少、身体感受",
+  "tagline": "按你的目标安排训练，练完一起复盘",
   "summary": "根据目标、训练与反馈安排计划，复盘强度和恢复。不做医疗诊断，不自行安排伤后恢复，不编运动数据。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:user-activity",
-  "accent": "#4F5BFF",
+  "icon": "carbon:pedestrian",
+  "accent": "#E4572E",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -210,5 +210,18 @@
     "asset": "mod",
     "id": "mod_fitness",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "记下动作、组数、次数和身体感受",
+    "给出一周训练计划",
+    "根据反馈调整强度和休息"
+  ],
+  "examples": [
+    "今天深蹲 60 公斤，5 组 5 次",
+    "下周怎么练？"
+  ],
+  "bounds": [
+    "不做医疗诊断",
+    "受伤后的恢复请听医生的"
+  ]
 }

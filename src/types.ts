@@ -56,6 +56,20 @@ export interface StoreItem {
   bundleBytes: number | null
   homepage: string | null
   install: InstallSpec | null
+  /** 它能做什么 / 可以这样对它说 / 它不会做的 */
+  points?: string[]
+  examples?: string[]
+  bounds?: string[]
+  screenshots?: string[]
+  /** 首页推荐 */
+  feature?: { kicker?: string; title?: string; text?: string } | null
+  sort?: number
+  /** 这个版本要求的最低桌面版本，空 = 都可以 */
+  minDesktop?: string
+  releaseNotes?: string
+  history?: { version: string; date: string; notes: string }[]
+  /** 有更新的版本，但这台桌面还装不了 */
+  newer?: { version: string; minDesktop: string }
   app?: {
     name: string
     target: 'mobile' | 'web' | 'responsive'
@@ -76,65 +90,19 @@ export interface StoreIndex {
 }
 
 export const KIND_LABEL: Record<ItemKind, string> = {
-  brick: 'ClawBit 智能原子',
-  mod: 'ClawMod 智能组件',
-  tpl: '智能应用',
-  pkg: 'ClawPkg 智能体包',
-  smartfolder: '智能文件夹',
-  projtpl: '项目模板',
-  clawapp: 'ClawApp 轻应用',
-}
-
-export const KIND_SHORT: Record<ItemKind, string> = {
-  brick: 'ClawBit',
+  brick: '技能',
   mod: '组件',
   tpl: '智能应用',
-  pkg: '智能体',
-  smartfolder: '文件夹',
-  projtpl: '业务',
+  pkg: '整套环境',
+  smartfolder: '智能文件夹',
+  projtpl: '项目模板',
   clawapp: '轻应用',
 }
 
-// Project templates (`projtpl`) are sub-typed by where they install under
-// business/: goals/ · research/ · workflows/. The card badge surfaces this
-// concrete class instead of the generic 业务 label.
-export type ProjtplClass = 'goal' | 'research' | 'workflow'
-
-export const PROJTPL_CLASS_LABEL: Record<ProjtplClass, string> = {
-  goal: '目标',
-  research: '研究',
-  workflow: '工作流',
-}
-
-export function projtplClass(item: StoreItem): ProjtplClass {
-  const target = item.install?.target ?? ''
-  if (/(^|\/)goals?(\/|$)/.test(target)) return 'goal'
-  if (/(^|\/)research(\/|$)/.test(target)) return 'research'
-  if (/(^|\/)workflows?(\/|$)/.test(target)) return 'workflow'
-  // Fall back to the human tags when no install target carries the class.
-  const tags = item.tags ?? []
-  if (tags.some((t) => /目标|goal/i.test(t))) return 'goal'
-  if (tags.some((t) => /研究|调研|research/i.test(t))) return 'research'
-  return 'workflow'
-}
-
 export const CATEGORY_LABEL: Record<string, string> = {
-  design: '设计',
+  design: '创作',
   life: '生活',
   engineering: '工程',
-  service: '服务',
+  service: '工作',
   general: '通用',
-}
-
-export const ASSET_LABEL: Record<string, string> = {
-  brick: '智能原子',
-  prompt: '提示词',
-  skill: '技能',
-  mcp: 'MCP',
-  subagent: '子智能体',
-  knowledge: '知识库',
-  tool: '工具',
-  entity: '业务实体',
-  function: '函数',
-  page: '页面',
 }

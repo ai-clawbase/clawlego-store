@@ -2,14 +2,14 @@
   "id": "clawtpl-wikiflow",
   "kind": "tpl",
   "source": "hosted",
-  "name": "WikiFlow",
-  "tagline": "一个实例即一整套企业知识库后端",
+  "name": "WikiFlow 知识库",
+  "tagline": "把资料编成一本查得到出处的百科",
   "partner": {
     "role": "知识库管理员",
     "line": "把资料编成可查的知识库",
     "group": "vertical"
   },
-  "summary": "WikiFlow（企业知识库）的后端本体：一个实例即一整套后端。知识以文件形式住在 business/wiki/<bundle>/ —— 没有切块、没有 embedding、没有向量库、没有派生表示。实例携带三张元数据表（版本历史 / 语料登记 / 编译运行）与编译 worker；master 侧的 WikiApp + BFF 只做身份、隔离与契约翻译，自己不存任何东西。导出本实例的 ClawPkg 即完整备份整个后端。WikiFlow 0.32.0 需要 ClawLego 0.1.116 或更高版本。",
+  "summary": "把文件、网页或一段话交给它，它会编成互相链接的页面。页面能直接读、直接改，每个结论都能回到原始资料。\n\n知识以普通文件保存在你的电脑里，不需要向量数据库。每个知识库就是一个智能文件夹，可以建很多个。",
   "version": "0.32.0",
   "category": "service",
   "author": {
@@ -35,5 +35,25 @@
     "id": "tpl_wikiflow",
     "type": "clawtpl"
   },
-  "updated": "2026-12-30"
+  "updated": "2026-12-30",
+  "sort": 100,
+  "points": [
+    "把文件和网页编成互相链接的页面",
+    "提问时归纳着回答，并给出出处",
+    "页面可以手动修改，每次改动都有历史",
+    "写好的文稿可以发布出去，也能开放给别的工具查"
+  ],
+  "examples": [
+    "把这个收进知识库",
+    "知识库里怎么说退货政策？",
+    "知识库里哪里提到过数据备份？"
+  ],
+  "bounds": [],
+  "feature": {
+    "kicker": "智能应用",
+    "title": "把资料编成一本百科",
+    "text": "交给它文件和网页，之后问什么都能找到出处。"
+  },
+  "min_desktop": "0.1.116",
+  "release_notes": "别的伙伴也能来查知识库、往里收资料了。\n知识库和页面在升级时全部保留。"
 }

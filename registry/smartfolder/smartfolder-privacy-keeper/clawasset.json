@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "私密",
-  "tagline": "隐私顾问 · 锁起来的记录和隐私规则",
+  "tagline": "管好哪些能给谁看，哪些要锁起来",
   "summary": "解释隐私规则，整理资料授权范围与脱敏副本。默认只处理规则和元数据，不自动读取或交接私密原文。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:user-activity",
-  "accent": "#4F5BFF",
+  "icon": "carbon:locked",
+  "accent": "#4A5568",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -191,5 +191,18 @@
     "asset": "mod",
     "id": "mod_privacy_keeper",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "记下你定的隐私规则",
+    "列清楚哪些资料给了谁",
+    "需要给别人时，准备一份遮掉敏感内容的副本"
+  ],
+  "examples": [
+    "这条只能我自己看",
+    "上次给中介的资料里有什么？"
+  ],
+  "bounds": [
+    "默认不读私密内容的原文",
+    "不会自己把私密内容交出去"
+  ]
 }

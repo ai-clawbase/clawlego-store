@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "时间胶囊",
-  "tagline": "传记作家 · 往年今天的真实记录",
+  "tagline": "往年今天发生过什么，它替你翻出来",
   "summary": "从授权历史整理有出处的人生片段、周年和阶段回顾。不虚构经历，不把他人故事当作主人的回忆。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:user-activity",
-  "accent": "#4F5BFF",
+  "icon": "carbon:hourglass",
+  "accent": "#A9713A",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -179,5 +179,18 @@
     "asset": "mod",
     "id": "mod_memory_curator",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "从你授权的记录里找往年今天",
+    "写成一段段回顾，每段都有出处",
+    "把记录里的空白也告诉你"
+  ],
+  "examples": [
+    "去年今天我在做什么？",
+    "帮我回顾一下这一年"
+  ],
+  "bounds": [
+    "不编经历",
+    "不把别人的故事当成你的"
+  ]
 }

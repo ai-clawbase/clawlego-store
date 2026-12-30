@@ -1,0 +1,19 @@
+[
+  {
+    "released_at": "2026-11-02T00:00:00.000Z",
+    "notes": "",
+    "artifact": {
+      "id": "tpl-tpl_wikiflow",
+      "type": "clawtpl",
+      "latest_version": "0.31.3",
+      "object_name": "tpls/tpl_wikiflow/0.31.3/tpl_wikiflow-0.31.3.clawtpl",
+      "sha256": "ed255db0d5639ffeb58a1b7ea8f9fb853a1056e38e57aeac082e37bc632e4bd1",
+      "size_bytes": 6319010,
+      "filename": "tpl_wikiflow-0.31.3.clawtpl",
+      "download_url": "https://download.clawlego.com/tpls/tpl_wikiflow/0.31.3/tpl_wikiflow-0.31.3.clawtpl",
+      "resource_kind": "clawtpl",
+      "resource_family": "tpl_wikiflow",
+      "legacy_download_url": "https://download.clawlego.com/tpls/tpl_wikiflow/tpl_wikiflow.clawtpl"
+    }
+  }
+]

@@ -169,3 +169,16 @@ starclaw3 的桥接脚本 `scripts/bridge-store-metadata.py` 读取每个带 `ar
    `install.url` 填上游仓库地址。
 3. 本地校验：`pnpm store:check`。
 4. 提交 PR。合并到 `main` 后 GitHub Actions 自动构建并部署。
+
+## 商店页面用的字段（都可选）
+
+| 字段 | 含义 |
+|---|---|
+| `points` | 它能做什么，一条一句，最多 8 条 |
+| `examples` | 用户可以对它说的话 |
+| `bounds` | 它不会做的 |
+| `screenshots` | 截图的 https 地址 |
+| `feature` | 首页推荐：`{ kicker, title, text }` |
+| `sort` | 数字大的排在前面 |
+| `min_desktop` | 这个版本要求的最低桌面版本 |
+| `release_notes` | 这个版本更新了什么 |

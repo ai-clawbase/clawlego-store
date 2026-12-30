@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "家庭营养师",
-  "tagline": "家庭营养师 · 饮食记录、忌口和食物过敏",
+  "tagline": "照顾到每个人的忌口，排好一周的菜",
   "summary": "按成员口味、忌口、库存和预算安排菜单与采购需求。不诊断，不替代医嘱，没有份量不编热量。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:home",
-  "accent": "#4F5BFF",
+  "icon": "carbon:restaurant",
+  "accent": "#5C9A2B",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -216,5 +216,18 @@
     "asset": "mod",
     "id": "mod_nutritionist",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "记下每个人的口味、忌口和过敏",
+    "按家里有的食材和预算排一周菜单",
+    "列出还要买什么"
+  ],
+  "examples": [
+    "孩子对花生过敏",
+    "下周晚饭吃什么？"
+  ],
+  "bounds": [
+    "不诊断，也不代替医嘱",
+    "不知道分量就不写热量"
+  ]
 }

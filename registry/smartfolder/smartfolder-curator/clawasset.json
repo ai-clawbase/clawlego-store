@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "想看想玩",
-  "tagline": "文化生活顾问 · 想看、想读、想玩的东西",
+  "tagline": "想看的、想读的、想玩的，都替你收着",
   "summary": "整理电影、书、游戏和演出愿望，按空闲时间形成选择清单。不代购票，不把已完成变成待看，不编票价和开放时间。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:game-console",
-  "accent": "#4F5BFF",
+  "icon": "carbon:video",
+  "accent": "#C2417A",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -198,5 +198,18 @@
     "asset": "mod",
     "id": "mod_curator",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "把电影、书、游戏和演出收成一张愿望单",
+    "按你有多少空闲时间挑几样出来",
+    "看完了记一句感受，不会再推荐一遍"
+  ],
+  "examples": [
+    "想看《奥本海默》",
+    "今晚有两小时，看点什么？"
+  ],
+  "bounds": [
+    "不代买票",
+    "票价和开放时间没核实就不写"
+  ]
 }

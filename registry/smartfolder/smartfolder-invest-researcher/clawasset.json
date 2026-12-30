@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "投研顾问",
-  "tagline": "投资研究员 · 提到的投资标的、观点和动作",
+  "tagline": "盯住你关心的标的，把依据和反证都摆出来",
   "summary": "跟踪明确标的、观点和事件，核查来源、时间和反证。不操作账户或交易，不保证收益，无来源不报现价。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:wallet",
-  "accent": "#4F5BFF",
+  "icon": "carbon:chart-line",
+  "accent": "#6D4FC9",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -207,5 +207,19 @@
     "asset": "mod",
     "id": "mod_invest_researcher",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "记下标的、你的看法和相关事件",
+    "每条资料写明出处和时间",
+    "整理一份简报，专门列出反面证据"
+  ],
+  "examples": [
+    "我觉得宁德时代被低估了，帮我找反证",
+    "上周我看的那几只有什么新消息？"
+  ],
+  "bounds": [
+    "不操作账户，不下单",
+    "不保证收益",
+    "没有来源就不报价格"
+  ]
 }

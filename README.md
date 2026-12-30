@@ -80,6 +80,20 @@ pnpm store:build  # 只重新生成 dist/store/
    - `reference`：在 `install.url` 填上游仓库地址。
 3. `pnpm store:check` 本地校验。
 
+## 上架、下架、改介绍
+
+在控制台 **ClawLego 平台官网 ▸ 商店** 里做，一分钟内生效，不用部署。数据在 `clawlego-update` 的插件目录里，
+`/store/index.json` 由 `worker/index.ts` 按它实时给出；目录读不到时，给构建时的那一份。
+
+`registry/` 用来加新条目，也是这份备用目录的来源。加好后部署，再把新条目放进目录（只添加，不覆盖控制台里改过的）：
+
+```bash
+UPDATE_TOKEN=… node scripts/push-catalog.mjs --dry-run   # 去掉 --dry-run 才会写入
+```
+
+每个版本可以要求最低桌面版本。请求带 `?desktop=0.1.117` 得到这台桌面能用的版本，带 `?desktop=latest` 得到最新版；
+什么都不带的（早先的桌面）得到对任何桌面都能用的版本。
+
 ## 部署
 
 部署到 Cloudflare（Workers 静态资源，自定义域名 `store.clawlego.com`）：

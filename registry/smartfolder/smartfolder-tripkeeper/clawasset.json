@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "行程",
-  "tagline": "旅行顾问 · 出行计划、预订和变更",
+  "tagline": "机票、酒店和活动，排成一份行程",
   "summary": "整合票、住、活动、时区和变更，交付行程与出发清单。不代订代付，不虚构预订或实时交通信息。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:home",
-  "accent": "#4F5BFF",
+  "icon": "carbon:plane",
+  "accent": "#0A8FD6",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -208,5 +208,19 @@
     "asset": "mod",
     "id": "mod_tripkeeper",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "把票、住宿和活动按当地时间排好",
+    "行程有变动就跟着改",
+    "出发前给你一张准备清单"
+  ],
+  "examples": [
+    "下周三飞东京，早上 9 点的航班",
+    "出发前还差什么？"
+  ],
+  "bounds": [
+    "不代订、不代付",
+    "没有来源就不写实时交通信息"
+  ],
+  "sort": 45
 }

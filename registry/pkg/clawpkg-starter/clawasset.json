@@ -2,17 +2,36 @@
   "id": "clawpkg-starter",
   "kind": "pkg",
   "source": "hosted",
-  "name": "新手开箱即用包",
-  "tagline": "带入门指南与两项基础技能的轻量智能体环境",
-  "summary": "为第一次使用 ClawLego 准备的轻量 ClawPkg。它只内置一份入门知识库、一份偏好提示词，以及信息捕获和内容总结两项基础技能；不预装业务流程、外部连接或用户数据，便于从一个清晰、可理解的工作空间开始。",
+  "name": "新手入门包",
+  "tagline": "一个干净的起点，带两项基础技能",
+  "summary": "为第一次使用 ClawLego 准备。里面有一份入门指南，加上「随手记」和「总结」两项技能，没有预装业务流程，也不连接外部服务。",
   "version": "1.1.0",
   "category": "general",
-  "author": { "name": "ClawLego", "url": "https://clawlego.com" },
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
   "license": "MIT",
-  "icon": "material-symbols:package-2",
+  "icon": "carbon:rocket",
   "accent": "#4F5BFF",
-  "tags": ["智能体", "开箱即用", "新手"],
-  "contents": { "prompt": 1, "skill": 2, "knowledge": 1 },
+  "tags": [
+    "智能体",
+    "开箱即用",
+    "新手"
+  ],
+  "contents": {
+    "prompt": 1,
+    "skill": 2,
+    "knowledge": 1
+  },
   "updated": "2026-07-01",
-  "install": {}
+  "install": {},
+  "sort": 10,
+  "points": [
+    "一份入门指南",
+    "随手记：把零散信息收好",
+    "总结：把长内容变短"
+  ],
+  "examples": [],
+  "bounds": []
 }

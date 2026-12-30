@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "健康",
-  "tagline": "家庭医生 · 症状、睡眠、体征、用药与就诊记录",
+  "tagline": "记下身体情况，看病前帮你理清楚",
   "summary": "整理症状、睡眠、测量、用药原话和检查资料，准备就诊摘要与随访问题。这是AI健康支持角色，不冒充执业医生，不诊断、不处方、不改药量；紧急症状优先引导当地急救。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:user-activity",
-  "accent": "#4F5BFF",
+  "icon": "carbon:stethoscope",
+  "accent": "#0E93A8",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -310,5 +310,24 @@
     "asset": "mod",
     "id": "mod_family_doctor",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "记下症状、睡眠、体温血压和正在吃的药",
+    "按时间排好，每条都写明来源",
+    "就诊前整理一页摘要和要问医生的问题"
+  ],
+  "examples": [
+    "昨晚开始头疼，量了 37.8 度",
+    "明天看医生，帮我理一下这两周的情况"
+  ],
+  "bounds": [
+    "它不是医生：不诊断、不开药、不改药量",
+    "情况紧急时，先提醒你联系当地急救"
+  ],
+  "feature": {
+    "kicker": "看病之前",
+    "title": "医生问的，你都答得上来",
+    "text": "症状、体温和用药按时间排好，就诊前整理成一页。"
+  },
+  "sort": 50
 }

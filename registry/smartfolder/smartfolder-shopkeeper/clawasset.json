@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "家庭采购清单",
-  "tagline": "家庭采购员 · 要买、该补、家里缺的东西",
+  "tagline": "家里缺什么，一次买齐",
   "summary": "合并未买物品、数量、库存和预算，形成一次采购清单。不代付款或下单，不强行合并规格不明的数量。",
   "version": "1.0.0",
   "category": "life",
@@ -12,8 +12,8 @@
     "url": "https://clawlego.com"
   },
   "license": "MIT",
-  "icon": "carbon:home",
-  "accent": "#4F5BFF",
+  "icon": "carbon:shopping-cart",
+  "accent": "#D97A1E",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -224,5 +224,18 @@
     "asset": "mod",
     "id": "mod_shopkeeper",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "随口说缺什么，自动合并同类",
+    "按规格和数量整理成一张清单",
+    "对照库存和预算"
+  ],
+  "examples": [
+    "洗衣液用完了",
+    "周末去超市要买什么？"
+  ],
+  "bounds": [
+    "不代下单、不代付款",
+    "规格不清楚的先问你"
+  ]
 }

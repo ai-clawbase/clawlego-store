@@ -6,8 +6,8 @@
 
 `clawlego-store` 是 ClawLego 商店——一个**既是数据、又是站点**的开源仓库：
 
-- `registry/` 是商店所有条目的唯一事实来源（人手工编辑的数据）。
-- `src/` 是浏览前端（Vue 3 + Vite + TS），构建后部署到 Cloudflare Pages。
+- `registry/` 是新条目的来源和备用目录；上线后的介绍、上下架、版本以控制台「ClawLego 平台官网 ▸ 商店」为准（见 README）。
+- `src/` 是浏览前端（Vue 3 + Vite + TS），构建后部署到 Cloudflare Workers；`worker/` 只负责实时目录。
 - `scripts/build-store.mjs` 把 `registry/` 编译成 `/store/` 目录——ClawLego
   软件读取的目录 API。
 

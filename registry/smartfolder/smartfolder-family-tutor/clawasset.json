@@ -3,7 +3,7 @@
   "kind": "smartfolder",
   "source": "hosted",
   "name": "在学什么",
-  "tagline": "家庭教师 · 在学的内容、进度和学到的东西",
+  "tagline": "跟着你的进度讲解、出题、安排复习",
   "summary": "按学习目标和进度讲解难点、安排练习与复习，检查掌握情况。不代考，不把代写或读过当作掌握，不编学习成绩。",
   "version": "1.0.0",
   "category": "life",
@@ -13,7 +13,7 @@
   },
   "license": "MIT",
   "icon": "carbon:education",
-  "accent": "#4F5BFF",
+  "accent": "#3B6FE0",
   "tags": [
     "Lumi",
     "智能文件夹",
@@ -205,5 +205,19 @@
     "asset": "mod",
     "id": "mod_family_tutor",
     "type": "clawmod"
-  }
+  },
+  "points": [
+    "记下在学什么、学到哪里",
+    "讲难点，出练习，安排复习",
+    "用做题结果判断是不是真会了"
+  ],
+  "examples": [
+    "在学二次函数，顶点式没懂",
+    "这周该复习什么？"
+  ],
+  "bounds": [
+    "不代考、不代写作业",
+    "读过不算学会，也不会编成绩"
+  ],
+  "sort": 44
 }

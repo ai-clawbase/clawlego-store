@@ -8,7 +8,8 @@
   "description": "ClawLego 商店 — ClawTpl、ClawPkg 与开源智能组件的开放注册表与浏览站点",
   "scripts": {
     "dev": "node scripts/build-store.mjs public && vite --host 127.0.0.1",
-    "build": "vue-tsc --noEmit && vite build && node scripts/build-store.mjs dist",
+    "icons": "node scripts/gen-icons.mjs",
+    "build": "node scripts/gen-icons.mjs && vue-tsc --noEmit && vite build && node scripts/build-store.mjs dist",
     "preview": "vite preview --host 127.0.0.1",
     "store:build": "node scripts/build-store.mjs dist",
     "store:manifest": "node scripts/build-store.mjs --manifest",
@@ -21,6 +22,8 @@
     "vue-router": "^4.4.5"
   },
   "devDependencies": {
+    "@iconify-json/carbon": "1.2.30",
+    "@iconify-json/material-symbols": "^1.2.103",
     "@vitejs/plugin-vue": "^5.1.4",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
