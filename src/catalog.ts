@@ -38,7 +38,6 @@ export function loadCatalog(again = false): Promise<void> {
 export const SHELVES: { kind: ItemKind; title: string; line: string }[] = [
   { kind: 'tpl', title: '智能应用', line: '有自己的界面和数据，一个应用可以建多份' },
   { kind: 'smartfolder', title: '智能文件夹', line: '装进一个伙伴，跟它说一句就能记、能查' },
-  { kind: 'pkg', title: '整套环境', line: '安装后会新建一个独立的环境' },
 ]
 export const shelfOf = (kind: ItemKind) => items.value.filter((i) => i.kind === kind)
 

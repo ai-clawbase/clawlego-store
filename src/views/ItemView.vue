@@ -66,7 +66,7 @@ const route = useRoute()
 const phone = window.matchMedia('(max-width: 640px)').matches
 const item = computed(() => items.value.find((i) => i.kind === route.params.kind && i.id === route.params.id))
 const view = computed(() => (item.value ? installState(item.value) : { action: 'idle' as const, message: '', installedVersion: '' }))
-const WHERE = { 'template-library': '加到「智能应用」，用它可以建多个伙伴', 'new-instance': '新建一个独立的环境，不影响现有的', instance: '装进你选的一个伙伴' }
+const WHERE = { 'template-library': '加到「智能应用」，用它可以建多个伙伴', instance: '装进你选的一个伙伴' }
 
 const hint = computed(() => {
   const i = item.value

@@ -69,7 +69,6 @@
 宿主必须按 `kind` 区分安装作用域：
 
 - `kind: "tpl"` → 安装 `.clawtpl` 到 ClawLego 软件级模板库，扩充“新建实例”的模板选择。
-- `kind: "pkg"` → 导入 `.clawpkg` 并自动创建一个新实例，不修改当前实例。
 - 其他组件：`hosted` 下载并安装到当前实例；`reference` 按
   `install.{url,ref,subdir}` 拉取到当前实例的 `install.target`。
 

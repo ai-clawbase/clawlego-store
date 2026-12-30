@@ -26,12 +26,12 @@ import { execFileSync } from 'node:child_process'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const REGISTRY = join(ROOT, 'registry')
-// The four aggregation tiers, from atoms to whole agents:
-// `brick` (atomic prompt/skill) → `mod` (asset pack) → `tpl` (agent template)
-// → `pkg` (full agent clone, incl. knowledge/data).
+// The aggregation tiers: `brick` (atomic prompt/skill) → `mod` (asset pack) →
+// `tpl` (smart app). Whole environments (.clawpkg) are not offered (2026-12-30):
+// that format belongs to backing up and restoring a partner on the desktop.
 // Plus three component delivery forms browsed by what users can run/create:
 // smart folders, project templates and independent ClawApps.
-const KINDS = ['pkg', 'tpl', 'mod', 'brick', 'smartfolder', 'projtpl', 'clawapp']
+const KINDS = ['tpl', 'mod', 'brick', 'smartfolder', 'projtpl', 'clawapp']
 // Atomic-asset kinds: the kind names the asset type, so install target and the
 // `contents` count are derived from it.
 const ATOMIC_KINDS = ['brick']
@@ -39,7 +39,6 @@ const CATEGORIES = ['design', 'life', 'engineering', 'service', 'general']
 const FILENAME_RULES = [
   { prefix: 'clawtpl-',      asset: 'tpl',   ext: 'clawtpl' },
   { prefix: 'clawmod-',      asset: 'mod',   ext: 'clawmod' },
-  { prefix: 'clawpkg-',      asset: 'pkg',   ext: 'clawpkg' },
   { prefix: 'prompt-',       asset: 'prompt', ext: 'clawprompt' },
   { prefix: 'skill-',        asset: 'skill',  ext: 'clawskill' },
   { prefix: 'smartfolder-',  asset: 'space',  ext: 'clawspace' },
@@ -58,19 +57,16 @@ function computeArtifactFilename(m) {
   return 'bundle.tgz'
 }
 
-// Repo-hosted software assets must still be real ClawTpl/ClawPkg/ClawApp archives;
+// Repo-hosted software assets must still be real ClawTpl/ClawApp archives;
 // serving their files/ tree as bundle.tgz would make the host treat them as a
 // current-instance component. Legacy templates are wrapped as snapshot-style
-// ClawTpls, while packages are wrapped with the agent-workspace/ prefix the
-// importer requires.
+// ClawTpls.
 function buildRepoHostedSoftwareArtifact(kind, m, filesDir, itemOut, target) {
   const artifact = computeArtifactFilename(m)
   const artifactPath = join(itemOut, artifact)
   const staging = mkdtempSync(join(tmpdir(), 'clawlego-store-'))
   try {
-    if (kind === 'pkg') {
-      cpSync(filesDir, join(staging, 'agent-workspace'), { recursive: true })
-    } else if (kind === 'clawapp') {
+    if (kind === 'clawapp') {
       // A .clawapp is a ZIP whose root is app.yaml + web/functions/entities.
       // Runtime data/files are intentionally never part of a store artifact.
       cpSync(filesDir, staging, { recursive: true })
@@ -199,11 +195,9 @@ for (const kind of KINDS) {
     }
     const softwareArtifactType = kind === 'tpl'
       ? 'clawtpl'
-      : kind === 'pkg'
-        ? 'clawpkg'
-        : kind === 'clawapp'
-          ? 'clawapp'
-          : ''
+      : kind === 'clawapp'
+        ? 'clawapp'
+        : ''
     if (softwareArtifactType && r2Hosted && m.install?.type !== softwareArtifactType) {
       fail(ref, `${kind} R2 artifact must use install.type=${softwareArtifactType}`)
     }
@@ -398,7 +392,6 @@ const index = {
   site: SITE,
   count: items.length,
   kinds: {
-    pkg: 'ClawPkg 智能体包',
     tpl: 'ClawTpl 智能体模板',
     mod: 'ClawMod 智能组件',
     brick: 'ClawBit 智能原子',

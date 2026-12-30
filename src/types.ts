@@ -11,13 +11,12 @@
 //   - `projtpl`      —— 项目模板 (declarative behavior templates: goals /
 //     workflows / research scaffolds under business/).
 //   - `clawapp`      —— 独立轻应用（.clawapp，不是 SmartFolder kind）。
-export type ItemKind = 'brick' | 'mod' | 'tpl' | 'pkg' | 'smartfolder' | 'projtpl' | 'clawapp'
+export type ItemKind = 'brick' | 'mod' | 'tpl' | 'smartfolder' | 'projtpl' | 'clawapp'
 
-export type InstallScope = 'instance' | 'template-library' | 'new-instance'
+export type InstallScope = 'instance' | 'template-library'
 
 export function installScopeOf(kind: ItemKind): InstallScope {
   if (kind === 'tpl') return 'template-library'
-  if (kind === 'pkg') return 'new-instance'
   return 'instance'
 }
 
@@ -93,7 +92,6 @@ export const KIND_LABEL: Record<ItemKind, string> = {
   brick: '技能',
   mod: '组件',
   tpl: '智能应用',
-  pkg: '整套环境',
   smartfolder: '智能文件夹',
   projtpl: '项目模板',
   clawapp: '轻应用',

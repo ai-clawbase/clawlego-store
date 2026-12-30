@@ -12,7 +12,7 @@
     "url": "https://github.com/ai-clawbase/clawlego-store.git",
     "ref": "main"
   },
-  "count": 55,
+  "count": 54,
   "entries": [
     {
       "id": "prompt-commit-message",
@@ -694,22 +694,6 @@
       "install": {
         "type": "clawmod",
         "url": "https://download.clawlego.com/mods/mod_xiaohongshu/1.2.0/mod_xiaohongshu-1.2.0.clawmod",
-        "target": null
-      }
-    },
-    {
-      "id": "clawpkg-starter",
-      "kind": "pkg",
-      "source": "hosted",
-      "name": "新手入门包",
-      "tagline": "一个干净的起点，带两项基础技能",
-      "version": "1.1.0",
-      "category": "general",
-      "path": "registry/pkg/clawpkg-starter",
-      "manifest": "registry/pkg/clawpkg-starter/clawasset.json",
-      "install": {
-        "type": "clawpkg",
-        "url": "https://store.clawlego.com/store/pkg/clawpkg-starter/pkg_starter-1.1.0.clawpkg",
         "target": null
       }
     },
