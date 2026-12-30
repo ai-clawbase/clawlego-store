@@ -154,7 +154,7 @@ for (const kind of KINDS) {
   for (const id of listDirs(join(REGISTRY, kind))) {
     const ref = `${kind}/${id}`
     const itemDir = join(REGISTRY, kind, id)
-    if (kind === 'tpl' && !['clawtpl-blank', 'clawtpl-clawtax', 'clawtpl-wikiflow', 'clawtpl-company'].includes(id)) continue
+    if (kind === 'tpl' && !['clawtpl-blank', 'clawtpl-wikiflow', 'clawtpl-company'].includes(id)) continue
     const manifestPath = join(itemDir, 'clawasset.json')
 
     if (!existsSync(manifestPath)) { fail(ref, 'missing clawasset.json'); continue }

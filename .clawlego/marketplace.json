@@ -12,7 +12,7 @@
     "url": "https://github.com/ai-clawbase/clawlego-store.git",
     "ref": "main"
   },
-  "count": 56,
+  "count": 55,
   "entries": [
     {
       "id": "prompt-commit-message",
@@ -3493,27 +3493,6 @@
       }
     },
     {
-      "id": "clawtpl-clawtax",
-      "kind": "tpl",
-      "source": "hosted",
-      "name": "ClawTax 智能税务",
-      "tagline": "一个实例即一间税务事务所的工作台",
-      "version": "0.8.3",
-      "category": "service",
-      "path": "registry/tpl/clawtpl-clawtax",
-      "manifest": "registry/tpl/clawtpl-clawtax/clawasset.json",
-      "install": {
-        "type": "clawtpl",
-        "url": "https://download.clawlego.com/tpls/tpl_clawtax/0.8.3/tpl_clawtax-0.8.3.clawtpl",
-        "target": null
-      },
-      "partner": {
-        "role": "税务师",
-        "line": "报税、审税务报告、答税务问题",
-        "group": "vertical"
-      }
-    },
-    {
       "id": "clawtpl-company",
       "kind": "tpl",
       "source": "hosted",
@@ -3539,13 +3518,13 @@
       "source": "hosted",
       "name": "WikiFlow",
       "tagline": "一个实例即一整套企业知识库后端",
-      "version": "0.31.3",
+      "version": "0.32.0",
       "category": "service",
       "path": "registry/tpl/clawtpl-wikiflow",
       "manifest": "registry/tpl/clawtpl-wikiflow/clawasset.json",
       "install": {
         "type": "clawtpl",
-        "url": "https://download.clawlego.com/tpls/tpl_wikiflow/0.31.3/tpl_wikiflow-0.31.3.clawtpl",
+        "url": "https://download.clawlego.com/tpls/tpl_wikiflow/0.32.0/tpl_wikiflow-0.32.0.clawtpl",
         "target": null
       },
       "partner": {
