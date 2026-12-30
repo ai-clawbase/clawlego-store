@@ -8,7 +8,7 @@
 每个条目由两个独立的维度描述：
 
 - **`kind`（粒度 / 类型）** —— 由细到粗的四级聚合阶梯：
-  `brick`（原子积木）→ `mod`（功能组件）→ `tpl`（角色模版）→ `pkg`（智能体包）；
+  `brick`（原子积木）→ `mod`（功能组件）→ `tpl`（角色模版）；
   `smartfolder`（智能文件夹）、`projtpl`（项目模板）与 `clawapp`
   （独立轻应用）在商店信息架构中归入「智能组件」的二级分类。
 - **`source`（来源）** —— 源文件托管在哪：`hosted`（本仓库托管）或
@@ -21,14 +21,13 @@ registry/
 ├── brick/<id>/        ClawBrick —— 原子积木（提示词、技能、知识库等单件资产）
 ├── mod/<id>/          ClawMod —— 功能组件（多个积木的有机组合）
 ├── tpl/<id>/          ClawTpl —— 角色模版（人格声明 + 默认资产配置）
-├── pkg/<id>/          ClawPkg —— 智能体包（开箱即用的完整工作空间，含数据与流程）
 ├── smartfolder/<id>/   智能文件夹 —— 一个 SmartSpace kind 包
 ├── projtpl/<id>/       项目模板 —— 声明式项目模板
 └── clawapp/<id>/       轻应用 —— 独立 app.yaml + web/functions/entities 包
 ```
 
 - `<id>` 即文件夹名，必须与 `clawasset.json` 里的 `id` 一致。
-- 约定前缀：`prompt-*` / `skill-*` / `clawmod-*` / `clawtpl-*` / `clawpkg-*` /
+- 约定前缀：`prompt-*` / `skill-*` / `clawmod-*` / `clawtpl-*` /
   `smartfolder-*` / `projtpl-*` / `clawapp-*`。
 
 ## 每个条目的结构
@@ -45,7 +44,6 @@ registry/
   - `brick` —— 单个资产文件（如 `SKILL.md` 或提示词 `.md`）。
   - `mod` —— 资产按 `prompts/` `skills/` `mcp/` `knowledge/` 等子目录组织。
   - `tpl` —— 包含 `agent.json` 等配置的模版文件。
-  - `pkg` —— 完整的实例目录树（不含用户私密数据）。
   - `smartspace` —— 一个 SmartSpace kind 目录的内容（`manifest.yaml` + `about.md` +
     `prompts/cmd_*.md` + `.source`）。`install.target` 写
     `system/smartspace/kinds/<kind>`（kind slug 即 manifest.yaml 的 `metadata.name`）。
@@ -61,7 +59,7 @@ registry/
 | 字段 | 必需 | 说明 |
 |---|:--:|---|
 | `id` | ✓ | 与文件夹同名 |
-| `kind` | ✓ | `brick` \| `mod` \| `tpl` \| `pkg` \| `smartfolder` \| `projtpl` \| `clawapp` |
+| `kind` | ✓ | `brick` \| `mod` \| `tpl` \| `smartfolder` \| `projtpl` \| `clawapp` |
 | `source` | ✓ | `hosted` \| `reference` |
 | `name` | ✓ | 显示名 |
 | `tagline` | ✓ | 一句话副标题 |
@@ -86,8 +84,7 @@ registry/
 （`bundle.tgz`）。
 
 - `brick`：可省略 `install`——构建脚本会把 `target` 自动推导为 `business/assets/bricks/{id}`。
-- `mod` / `tpl` / `pkg`：通常需要显式写 `target`，例如：
-  - `pkg` 的 target 通常是 `business/instances/{id}`。
+- `mod` / `tpl`：通常需要显式写 `target`，例如：
 - `clawapp`：`install.type` 固定为 `clawapp`，不写 target；构建器把 `files/`
   根打成真实 `.clawapp` ZIP，宿主根据包内 `metadata.name` 安装或升级。
 
@@ -138,7 +135,7 @@ clawasset 包决定，不该在商店里手抄（会随包升级漂移）。所�
 
 ```json
 "artifact": {
-  "asset": "mod",          // clawassets/<asset>s/ 目录：mod | tpl | pkg
+  "asset": "mod",          // clawassets/<asset>s/ 目录：mod | tpl
   "id": "mod_note_vault",  // clawasset 包自身的 id（可与本条目 id 不同）
   "type": "clawmod"        // 实例侧安装方式：clawmod | clawtpl | tarball
 }
