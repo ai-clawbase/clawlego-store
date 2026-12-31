@@ -1,0 +1,45 @@
+{
+  "id": "smartfolder-work-assistant",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "工作助理",
+  "tagline": "工作 · 待办、承诺与进度，放在一起跟进",
+  "summary": "整理工作待办、承诺、截止和依赖，安排每日行动并跟进结果。只使用有来源的记录，不编造截止，不替主人作承诺；对外发送和执行由主人决定。\n\n包含场景：待办。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:task",
+  "accent": "#2F7CF6",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "工作",
+    "工作助理"
+  ],
+  "partner": {
+    "role": "工作助理",
+    "line": "整理工作待办、承诺、截止和依赖，安排每日行动并跟进结果",
+    "group": "person"
+  },
+  "points": [
+    "待办与进度"
+  ],
+  "bounds": [
+    "只使用有来源的记录，不编造截止，不替主人作承诺；对外发送和执行由主人决定"
+  ],
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_work_assistant/1.0.0/mod_work_assistant-1.0.0.clawmod"
+  },
+  "updated": "2026-12-31",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_work_assistant",
+    "type": "clawmod"
+  },
+  "sort": 50
+}

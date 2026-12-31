@@ -1,0 +1,46 @@
+{
+  "id": "smartfolder-study-coach",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "学习教练",
+  "tagline": "学习 · 学习进度、疑问与复习，在一处积累",
+  "summary": "整理学习材料、进度与疑问，安排练习和复习，用实际反馈跟进掌握情况。不编造学习经历、成绩或掌握情况，建议与实际记录分开保留。\n\n包含场景：在学什么。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:education",
+  "accent": "#3B6FE0",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "学习",
+    "学习教练"
+  ],
+  "partner": {
+    "role": "学习教练",
+    "line": "整理学习材料、进度与疑问，安排练习和复习，用实际反馈跟进掌握情况",
+    "group": "person"
+  },
+  "points": [
+    "学习进度",
+    "疑问与复习"
+  ],
+  "bounds": [
+    "不编造学习经历、成绩或掌握情况，建议与实际记录分开保留"
+  ],
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_study_coach/1.0.0/mod_study_coach-1.0.0.clawmod"
+  },
+  "updated": "2026-12-31",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_study_coach",
+    "type": "clawmod"
+  },
+  "sort": 51
+}

@@ -1,0 +1,50 @@
+{
+  "id": "smartfolder-life-steward",
+  "kind": "smartfolder",
+  "source": "hosted",
+  "name": "生活管家",
+  "tagline": "生活 · 家里的事、日常安排与个人记录，一处照看",
+  "summary": "统一照看收支、纪念日、往事、隐私规则、采购、饮食、出行、运动、投资资料、育儿、休闲与健康记录。各场景遵守各自边界，只处理授权资料；私密原文不自动导入；健康记录不替代诊疗，投资资料不构成收益承诺；支付、预约、交易和对外发送由主人决定。\n\n包含场景：记账、纪念日、时间胶囊、私密、家庭采购清单、家庭营养师、行程、健身私教、投研顾问、孩子的事、想看想玩、健康。",
+  "version": "1.0.0",
+  "category": "life",
+  "author": {
+    "name": "ClawLego",
+    "url": "https://clawlego.com"
+  },
+  "license": "MIT",
+  "icon": "carbon:home",
+  "accent": "#1F9D6B",
+  "tags": [
+    "Lumi",
+    "智能文件夹",
+    "生活",
+    "生活管家"
+  ],
+  "partner": {
+    "role": "生活管家",
+    "line": "统一照看收支、纪念日、往事、隐私规则、采购、饮食、出行、运动、投资资料、育儿、休闲与健康记录",
+    "group": "person"
+  },
+  "points": [
+    "收支与采购",
+    "纪念日与往事",
+    "出行与休闲",
+    "饮食、运动与健康",
+    "家庭与育儿",
+    "隐私规则与投资资料"
+  ],
+  "bounds": [
+    "各场景遵守各自边界，只处理授权资料；私密原文不自动导入；健康记录不替代诊疗，投资资料不构成收益承诺；支付、预约、交易和对外发送由主人决定"
+  ],
+  "install": {
+    "type": "clawmod",
+    "url": "https://download.clawlego.com/mods/mod_life_steward/1.0.0/mod_life_steward-1.0.0.clawmod"
+  },
+  "updated": "2026-12-31",
+  "artifact": {
+    "asset": "mod",
+    "id": "mod_life_steward",
+    "type": "clawmod"
+  },
+  "sort": 52
+}
